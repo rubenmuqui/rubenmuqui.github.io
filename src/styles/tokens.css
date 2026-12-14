@@ -1,0 +1,137 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  @font-face {
+    font-family: "Instrument Serif Fallback";
+    src: local("Times New Roman"), local("Georgia");
+    size-adjust: 82%;
+    ascent-override: 102%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Instrument Serif Fallback";
+    font-style: italic;
+    src: local("Times New Roman Italic"), local("Georgia Italic");
+    size-adjust: 82%;
+    ascent-override: 102%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Inter Fallback";
+    src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+    size-adjust: 107%;
+    ascent-override: 90%;
+    descent-override: 22%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "JetBrains Mono Fallback";
+    src: local("Consolas");
+    size-adjust: 108%;
+    ascent-override: 94%;
+    descent-override: 28%;
+    line-gap-override: 0%;
+  }
+
+  :root {
+    color-scheme: dark;
+
+    /* Listening Station — Deep Vinyl Black & Warm Listening Lamp */
+    --room: #0f0e0d;
+    --room-top: #151311;
+    --room-deep: #0b0a09;
+    --surface: #181513;
+    --surface-raised: #211d1a;
+    --media-bg: #090b0f;
+    --plaque-bg: #140f0b;
+    --ink: #f2ece1;
+    --ink-soft: #d5cdc0;
+    --spine-ink: #fbf7ee;
+    --muted: #aca192;
+    --rule: #2f2822;
+    --accent: #e29b4b;
+    --accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
+    --brass: #c9a165;
+
+    /* Walnut Collector Shelf */
+    --walnut-light: #6e4e38;
+    --walnut-mid: #473022;
+    --walnut-grain: #3d281b;
+    --walnut-dark: #281a12;
+    --walnut-deep: #170f0a;
+
+    /* Physical Vinyl, Center Labels & Stickers */
+    --vinyl: #0a0a0a;
+    --label-paper: #f2ead9;
+    --label-ink: #16110e;
+    --barcode-paper: #ece4d5;
+    --sticker-gold: #e8c25a;
+    --sticker-ink: #14110e;
+
+    /* Typography */
+    --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, monospace;
+
+    /* Type Scale & Leading */
+    --text-display: clamp(2.35rem, 1.65rem + 2.5vw, 3.75rem);
+    --text-section: clamp(1.85rem, 1.4rem + 1.55vw, 2.75rem);
+    --text-record-title: clamp(2.1rem, 1.6rem + 1.75vw, 3.1rem);
+    --text-title: clamp(1.65rem, 1.35rem + 1.05vw, 2.3rem);
+    --text-card: 1.4rem;
+    --text-kicker: 1.18rem;
+    --text-kicker-sm: 1.05rem;
+    --text-body: 1rem;
+    --text-body-sm: 0.92rem;
+    --text-ui: 0.88rem;
+    --text-meta: 0.78rem;
+    --text-micro: 0.7rem;
+
+    --leading-display: 1.04;
+    --leading-heading: 1.12;
+    --leading-body: 1.62;
+    --leading-compact: 1.48;
+
+    /* Measure & Spacing */
+    --container-max: 72rem;
+    --prose-max: 64ch;
+    --gutter: clamp(1.25rem, 3vw, 2.5rem);
+    --section-space: clamp(3.75rem, 6.5vw, 6rem);
+
+    /* Border Radii */
+    --radius-xs: 3px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+
+    /* Motion */
+    --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 150ms;
+    --duration-base: 260ms;
+    --duration-slow: 520ms;
+
+    /* Interactive Sizing */
+    --touch-min: 2.75rem;
+    --control-sm: 2.25rem;
+
+    /* Dividers, Elevation & Vinyl Material */
+    --rule-dotted: color-mix(in oklab, var(--muted) 32%, transparent);
+    --shadow-card: 0 26px 52px -24px rgba(0, 0, 0, 0.9);
+    --spindle-metal: radial-gradient(circle at 35% 30%, #e7e1d7 0%, #6d655b 60%, #1c1815 100%);
+
+    /* Color interpolation fallback token */
+    --in-oklab: ;
+  }
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --in-oklab: in oklab;
+    }
+  }
+}

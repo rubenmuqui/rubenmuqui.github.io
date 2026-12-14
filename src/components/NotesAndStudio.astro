@@ -1,0 +1,57 @@
+---
+import type { Dictionary } from "@/i18n/types";
+import TagList from "./ui/TagList.astro";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section id="notas" class="section">
+  <div class="container">
+    <h2 class="heading-section">
+      {dict.notes.heading}
+    </h2>
+
+    <div class="notes-grid">
+      <div>
+        <div class="notes-prose">
+          {dict.notes.paragraphs.map((paragraph) => (
+            <p class="prose">{paragraph}</p>
+          ))}
+        </div>
+
+        <div class="stack-block">
+          <h3 class="kicker">{dict.notes.stackHeading}</h3>
+          <div class="stack-grid">
+            {dict.notes.stackGroups.map((group) => (
+              <div>
+                <h4 class="stack-group__title">{group.label}</h4>
+                <TagList items={group.items} variant="inline" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Insert: Ubuntu Home Server -->
+      <aside class="surface-panel studio-insert" aria-labelledby="studio-insert-heading">
+        <h3 id="studio-insert-heading" class="studio-insert__title">
+          {dict.notes.studio.heading}
+        </h3>
+        <p class="studio-insert__summary">{dict.notes.studio.summary}</p>
+
+        <dl class="spec-list studio-specs">
+          {dict.notes.studio.specs.map((spec) => (
+            <div class="spec-list__row studio-specs__row">
+              <dt>{spec.k}</dt>
+              <dd>{spec.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>

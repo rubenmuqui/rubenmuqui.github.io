@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type ExternalLinkVariant = "primary" | "ghost" | "zoom-primary" | "zoom";
+
+interface Props extends Omit<HTMLAttributes<"a">, "href" | "target" | "rel"> {
+  href: string;
+  variant?: ExternalLinkVariant;
+  showArrow?: boolean;
+  class?: string;
+}
+
+const VARIANT_CLASSES: Record<ExternalLinkVariant, string> = {
+  primary: "btn btn--primary",
+  ghost: "btn btn--ghost",
+  "zoom-primary": "zoom-link zoom-link--primary",
+  zoom: "zoom-link",
+};
+
+const {
+  href,
+  variant = "ghost",
+  showArrow = true,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[VARIANT_CLASSES[variant], className]}
+  {...rest}
+><slot />{showArrow && " ↗"}</a>

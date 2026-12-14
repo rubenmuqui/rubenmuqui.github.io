@@ -1,0 +1,104 @@
+---
+import type { Dictionary } from "@/i18n/types";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section id="discografia" class="section">
+  <div class="container">
+    <h2 class="heading-section">
+      {dict.discography.heading}
+    </h2>
+
+    <div class="timeline-header" aria-hidden="true">
+      <span>{dict.discography.columns.year}</span>
+      <span>{dict.discography.columns.milestone}</span>
+      <span class="timeline-header__place">{dict.discography.columns.place}</span>
+    </div>
+
+    <ol class="timeline-list">
+      {dict.discography.items.map((item) => (
+        <li class="timeline-row">
+          <span class="timeline-year">{item.year}</span>
+          <div class="timeline-body">
+            <h3 class="timeline-milestone">{item.milestone}</h3>
+            <p class="prose timeline-detail">{item.detail}</p>
+          </div>
+          <span class="timeline-place">{item.place}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="timeline-languages">
+      <span class="timeline-year">{dict.discography.languages.label}</span>
+      <div class="timeline-body">
+        <p class="timeline-languages__value">{dict.discography.languages.value}</p>
+        <p class="prose timeline-detail">{dict.discography.languages.detail}</p>
+      </div>
+    </div>
+
+    <!-- Accessible disclosure: heading wraps button (never heading inside summary) -->
+    <div class="coursework-disclosure">
+      <h3>
+        <button
+          type="button"
+          class="btn btn--subtle coursework-toggle-btn"
+          aria-expanded="false"
+          aria-controls="upv-coursework-panel"
+          data-coursework-toggle
+          data-label-open={dict.discography.courseworkToggle}
+          data-label-close={dict.discography.courseworkHide}
+        >
+          <svg
+            class="coursework-chevron"
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 2.5 L8 6 L4 9.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span data-coursework-label>{dict.discography.courseworkToggle}</span>
+        </button>
+      </h3>
+      <h3 class="coursework-print-heading">{dict.discography.courseworkPrintHeading}</h3>
+      <div id="upv-coursework-panel" class="surface-panel coursework-panel" hidden>
+        <ul role="list">
+          {dict.discography.courseworkList.map((course) => (
+            <li>{course}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-coursework-toggle]");
+  const labelEl = btn?.querySelector<HTMLElement>("[data-coursework-label]");
+  const panel = document.getElementById("upv-coursework-panel");
+  if (btn && panel) {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const nextExpanded = !expanded;
+      btn.setAttribute("aria-expanded", String(nextExpanded));
+      panel.hidden = expanded;
+      if (labelEl) {
+        labelEl.textContent = nextExpanded
+          ? (btn.dataset.labelClose ?? labelEl.textContent)
+          : (btn.dataset.labelOpen ?? labelEl.textContent);
+      }
+    });
+  }
+</script>

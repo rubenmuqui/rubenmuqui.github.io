@@ -1,0 +1,341 @@
+@keyframes galleta-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer components {
+  /* ==========================================================================
+     VINYL DISC — Classic Black Grooved Pressings & Special Editions
+     ========================================================================== */
+  .vinyl-disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(
+        circle at center,
+        var(--room-deep) 0% 24.5%,
+        rgba(255, 244, 228, 0.08) 24.8%,
+        var(--vinyl) 25.4% 29.5%,
+        transparent 30%
+      ),
+      repeating-radial-gradient(
+        circle at center,
+        rgba(255, 246, 232, 0.055) 0 0.8px,
+        rgba(8, 7, 6, 0.96) 0.8px 2.1px,
+        rgba(22, 19, 17, 0.95) 2.1px 3.1px
+      ),
+      radial-gradient(circle at center, var(--surface) 0%, var(--vinyl) 100%);
+    box-shadow:
+      0 18px 28px rgba(0, 0, 0, 0.85),
+      inset 0 0 0 1.5px rgba(255, 242, 224, 0.16),
+      inset 0 0 24px rgba(0, 0, 0, 0.92);
+    overflow: hidden;
+  }
+
+  /* Special Edition coloured vinyl finishes */
+  .vinyl-disc[data-edition="special"][data-vinyl-finish="solid"] {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.07) 0 0.8px,
+        rgba(0, 0, 0, 0.24) 0.8px 2.2px
+      ),
+      radial-gradient(circle at center, var(--vinyl-c1) 0%, color-mix(in oklab, var(--vinyl-c1) 72%, black) 100%);
+  }
+
+  .vinyl-disc[data-edition="special"][data-vinyl-finish="translucent"] {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.1) 0 0.8px,
+        rgba(0, 0, 0, 0.18) 0.8px 2.2px
+      ),
+      radial-gradient(
+        circle at center,
+        color-mix(in oklab, var(--vinyl-c1) 82%, white 18%) 0%,
+        color-mix(in oklab, var(--vinyl-c2) 78%, transparent) 100%
+      );
+  }
+
+  .vinyl-disc[data-edition="special"][data-vinyl-finish="marbled"],
+  .vinyl-disc[data-edition="special"][data-vinyl-finish="splatter"] {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.08) 0 0.8px,
+        rgba(0, 0, 0, 0.26) 0.8px 2.3px
+      ),
+      conic-gradient(
+        from 20deg,
+        var(--vinyl-c1),
+        var(--vinyl-c2),
+        var(--vinyl-c3),
+        var(--vinyl-c1)
+      );
+  }
+
+  .vinyl-disc__fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-pill);
+    mix-blend-mode: soft-light;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .vinyl-disc__spin-grooves {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    background:
+      conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255, 246, 232, 0.095) 0deg 22deg,
+        transparent 42deg 108deg,
+        rgba(255, 246, 232, 0.08) 128deg 162deg,
+        transparent 182deg 244deg,
+        rgba(255, 246, 232, 0.085) 264deg 296deg,
+        transparent 316deg 360deg
+      ),
+      radial-gradient(
+        circle at 68% 36%,
+        rgba(255, 246, 232, 0.14) 0 1.4px,
+        transparent 2.2px
+      ),
+      radial-gradient(
+        circle at 34% 66%,
+        rgba(255, 246, 232, 0.12) 0 1.4px,
+        transparent 2.2px
+      );
+    mask-image: radial-gradient(circle at center, transparent 0% 34%, black 35% 98%, transparent 99%);
+  }
+
+  .vinyl-disc__tracks {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    background: radial-gradient(
+      circle at center,
+      transparent 0% 40%,
+      rgba(255, 246, 232, 0.14) 40.3%,
+      rgba(0, 0, 0, 0.78) 40.9%,
+      transparent 41.6% 58%,
+      rgba(255, 246, 232, 0.13) 58.3%,
+      rgba(0, 0, 0, 0.78) 58.9%,
+      transparent 59.6% 76%,
+      rgba(255, 246, 232, 0.15) 76.3%,
+      rgba(0, 0, 0, 0.78) 76.9%,
+      transparent 77.6% 96%,
+      rgba(255, 246, 232, 0.18) 96.8%,
+      transparent 98%
+    );
+  }
+
+  /* Stationary anisotropic light reflection — NEVER rotates */
+  .vinyl-disc::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    z-index: 3;
+    background: conic-gradient(
+      from 26deg at 50% 50%,
+      rgba(255, 242, 222, 0) 0deg,
+      rgba(255, 242, 222, 0.05) 10deg,
+      rgba(255, 242, 222, 0.22) 22deg,
+      rgba(255, 242, 222, 0.04) 36deg,
+      rgba(255, 242, 222, 0) 52deg,
+      rgba(255, 242, 222, 0) 180deg,
+      rgba(255, 242, 222, 0.04) 190deg,
+      rgba(255, 242, 222, 0.16) 203deg,
+      rgba(255, 242, 222, 0.03) 218deg,
+      rgba(255, 242, 222, 0) 236deg,
+      rgba(255, 242, 222, 0) 360deg
+    );
+  }
+
+  .vinyl-disc__runout {
+    position: absolute;
+    inset: 25.5%;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 240, 220, 0.12);
+    pointer-events: none;
+  }
+
+  /* Center paper galleta — spins ONLY under prefers-reduced-motion: no-preference */
+  .vinyl-galleta {
+    position: relative;
+    z-index: 2;
+    width: 35%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    background: linear-gradient(
+      to bottom,
+      var(--label-paper) 0% 34%,
+      var(--label-ink) 34% 37.5%,
+      var(--galleta-bg, var(--accent)) 37.5% 100%
+    );
+    color: var(--spine-ink);
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 247, 238, 0.24),
+      0 0 0 2px rgba(0, 0, 0, 0.48);
+  }
+
+  .vinyl-disc[data-edition="special"] .vinyl-galleta {
+    box-shadow:
+      inset 0 0 0 1.5px var(--sticker-gold),
+      0 0 0 2px rgba(0, 0, 0, 0.52);
+  }
+
+  .vinyl-disc[data-spinning="true"] .vinyl-galleta,
+  .vinyl-disc[data-spinning="true"] .vinyl-disc__spin-grooves {
+    will-change: transform;
+    animation: galleta-spin 3.4s linear infinite;
+  }
+
+  .vinyl-disc[data-spinning="true"][data-rpm="45"] .vinyl-galleta,
+  .vinyl-disc[data-spinning="true"][data-rpm="45"] .vinyl-disc__spin-grooves {
+    animation-duration: 2.35s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vinyl-disc[data-spinning="true"] .vinyl-galleta,
+    .vinyl-disc[data-spinning="true"] .vinyl-disc__spin-grooves {
+      animation-duration: 14s;
+    }
+
+    .vinyl-disc[data-spinning="true"][data-rpm="45"] .vinyl-galleta,
+    .vinyl-disc[data-spinning="true"][data-rpm="45"] .vinyl-disc__spin-grooves {
+      animation-duration: 10s;
+    }
+  }
+
+  .vinyl-galleta__top-band {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-top: 12%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .vinyl-galleta__side {
+    font-family: var(--font-mono);
+    font-size: clamp(0.4rem, 0.34rem + 0.16vw, 0.58rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--label-ink);
+  }
+
+  .vinyl-galleta__ring {
+    position: absolute;
+    inset: 9%;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(22, 17, 14, 0.24);
+    pointer-events: none;
+  }
+
+  .vinyl-galleta__spindle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 11%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    background: var(--spindle-metal);
+    border: 1px solid rgba(0, 0, 0, 0.8);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  }
+
+  .vinyl-galleta__bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding-bottom: 12%;
+  }
+
+  .vinyl-galleta__cat {
+    font-family: var(--font-mono);
+    font-size: clamp(0.4rem, 0.34rem + 0.14vw, 0.55rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--spine-ink);
+  }
+
+  .vinyl-galleta__year {
+    font-family: var(--font-mono);
+    font-size: clamp(0.36rem, 0.32rem + 0.12vw, 0.48rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+    color: var(--spine-ink);
+    opacity: 0.9;
+  }
+
+  /* ==========================================================================
+     SPECIAL EDITION — Japanese-style Obi Strip & Gold Hype Sticker
+     ========================================================================== */
+  .record-obi {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 15%;
+    padding: 0.45rem 0.25rem;
+    background: linear-gradient(180deg, var(--sticker-gold), var(--brass));
+    color: var(--sticker-ink);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(20, 17, 14, 0.35);
+    pointer-events: none;
+  }
+
+  .record-sticker--special {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: var(--radius-xs);
+    background-color: var(--sticker-gold);
+    color: var(--sticker-ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+}

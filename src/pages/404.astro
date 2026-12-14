@@ -1,0 +1,115 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { es } from "@/i18n/es";
+import { en } from "@/i18n/en";
+---
+
+<BaseLayout
+  locale="es"
+  dict={es}
+  title={`404 — ${es.meta.projectTitleSuffix}`}
+  currentPath="/"
+>
+  <section
+    class="container not-found"
+    data-en-not-found={JSON.stringify({
+      esHeading: es.notFound.heading,
+      esBody: es.notFound.body,
+      enHeading: en.notFound.heading,
+      enBody: en.notFound.body,
+      title: `404 — ${en.meta.projectTitleSuffix}`,
+      nav: en.nav,
+      a11y: {
+        skipToContent: en.a11y.skipToContent,
+        primaryNav: en.a11y.primaryNav,
+        languageSwitch: en.a11y.languageSwitch,
+      },
+    })}
+  >
+    <h1 class="heading-hero" data-not-found-heading>
+      {es.notFound.heading}
+    </h1>
+    <p class="prose prose--muted" data-not-found-primary>
+      {es.notFound.body}
+    </p>
+    <p class="prose prose--muted" lang="en" data-not-found-secondary>
+      {en.notFound.heading} — {en.notFound.body}
+    </p>
+
+    <div class="cta-row not-found__actions">
+      <a href="/" class="btn btn--primary" data-not-found-es-btn>
+        {es.notFound.backHome} (ES)
+      </a>
+      <a href="/en/" lang="en" class="btn btn--ghost" data-not-found-en-btn>
+        {en.notFound.backHome} (EN)
+      </a>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      if (!window.location.pathname.startsWith("/en")) return;
+      const root = document.querySelector("[data-en-not-found]");
+      if (!root) return;
+      const payload = JSON.parse(root.getAttribute("data-en-not-found") || "{}");
+
+      document.documentElement.lang = "en";
+      if (payload.title) document.title = payload.title;
+
+      const heading = document.querySelector("[data-not-found-heading]");
+      const primary = document.querySelector("[data-not-found-primary]");
+      const secondary = document.querySelector("[data-not-found-secondary]");
+      const esBtn = document.querySelector("[data-not-found-es-btn]");
+      const enBtn = document.querySelector("[data-not-found-en-btn]");
+
+      if (heading && payload.enHeading) heading.textContent = payload.enHeading;
+      if (primary && payload.enBody) {
+        primary.textContent = payload.enBody;
+        primary.setAttribute("lang", "en");
+      }
+      if (secondary && payload.esHeading && payload.esBody) {
+        secondary.textContent = `${payload.esHeading} — ${payload.esBody}`;
+        secondary.setAttribute("lang", "es");
+      }
+      if (enBtn && esBtn) {
+        enBtn.classList.remove("btn--ghost");
+        enBtn.classList.add("btn--primary");
+        esBtn.classList.remove("btn--primary");
+        esBtn.classList.add("btn--ghost");
+      }
+
+      if (payload.a11y) {
+        const skip = document.querySelector(".skip-link");
+        if (skip) skip.textContent = payload.a11y.skipToContent;
+        const primaryNav = document.querySelector(".primary-nav");
+        if (primaryNav) primaryNav.setAttribute("aria-label", payload.a11y.primaryNav);
+        const langSwitch = document.querySelector("[data-lang-switch]");
+        if (langSwitch) langSwitch.setAttribute("aria-label", payload.a11y.languageSwitch);
+      }
+
+      const brand = document.querySelector(".brand-mark");
+      if (brand) brand.setAttribute("href", "/en/");
+
+      if (payload.nav) {
+        const navMap = {
+          estante: { href: "/en/#estante", label: payload.nav.shelf },
+          notas: { href: "/en/#notas", label: payload.nav.notes },
+          discografia: { href: "/en/#discografia", label: payload.nav.discography },
+          contacto: { href: "/en/#contacto", label: payload.nav.contact },
+        };
+        document.querySelectorAll("[data-nav-section]").forEach((el) => {
+          const key = el.getAttribute("data-nav-section");
+          if (key && navMap[key]) {
+            el.setAttribute("href", navMap[key].href);
+            el.textContent = navMap[key].label;
+          }
+        });
+      }
+
+      const esLang = document.querySelector('[data-lang-target="es"]');
+      const enLang = document.querySelector('[data-lang-target="en"]');
+      esLang?.removeAttribute("aria-current");
+      enLang?.setAttribute("aria-current", "page");
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ListeningStation from "@/components/ListeningStation.astro";
+import NotesAndStudio from "@/components/NotesAndStudio.astro";
+import Timeline from "@/components/Timeline.astro";
+import BackCover from "@/components/BackCover.astro";
+import { es } from "@/i18n/es";
+import { en } from "@/i18n/en";
+import { getHomePath } from "@/i18n/routes";
+import type { Locale } from "@/i18n/types";
+import { getLocalizedProjects, getNowPlayingProject } from "@/lib/projects";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = locale === "en" ? en : es;
+const projects = await getLocalizedProjects(locale);
+const nowPlaying = getNowPlayingProject(projects);
+const currentPath = getHomePath(locale);
+---
+
+<BaseLayout locale={locale} dict={dict} currentPath={currentPath}>
+  <ListeningStation
+    locale={locale}
+    dict={dict}
+    nowPlaying={nowPlaying}
+    projects={projects}
+  />
+  <NotesAndStudio dict={dict} />
+  <Timeline dict={dict} />
+  <BackCover dict={dict} />
+</BaseLayout>

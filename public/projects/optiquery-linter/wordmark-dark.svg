@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 140" width="580" height="140" fill="none" role="img" aria-label="optiquery-linter dark wordmark">
+  <defs>
+    <linearGradient id="oq-wm-lens-dark" x1="24" y1="24" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2EE58B" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+
+  <!-- Precision Optical Lens Mark -->
+  <g transform="translate(20, 22) scale(0.75)">
+    <circle cx="58" cy="58" r="34" fill="#0D2B1F" fill-opacity="0.45" stroke="url(#oq-wm-lens-dark)" stroke-width="7.5" />
+    <path d="M 58 24 V 30 M 58 92 V 86 M 24 58 H 30 M 92 58 H 86" stroke="#2EE58B" stroke-width="3" stroke-linecap="round" />
+    <line x1="82.5" y1="82.5" x2="104" y2="104" stroke="#2EE58B" stroke-width="9.5" stroke-linecap="round" />
+    <ellipse cx="58" cy="46" rx="15" ry="5" fill="#0B2530" fill-opacity="0.85" stroke="#22D3EE" stroke-width="3.2" />
+    <path d="M 43 46 V 69 M 73 46 V 69" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 43 57.5 A 15 5 0 0 0 73 57.5" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 43 69 A 15 5 0 0 0 73 69" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round" />
+    <line x1="38" y1="57.5" x2="78" y2="57.5" stroke="#2EE58B" stroke-width="2.5" stroke-linecap="round" opacity="0.95" />
+  </g>
+
+  <!-- Terminal Monospace Wordmark -->
+  <text id="oq-wordmark-text" x="136" y="84" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SF Mono', Consolas, ui-monospace, monospace" font-size="44" font-weight="700" letter-spacing="-1">
+    <tspan fill="#2EE58B">opti</tspan><tspan fill="#F1F5F9">query</tspan><tspan fill="#22D3EE" font-weight="500">-linter</tspan>
+  </text>
+
+  <!-- Terminal Block Cursor -->
+  <rect id="oq-cursor" x="544" y="47" width="12" height="43" rx="2.5" fill="#2EE58B" />
+</svg>

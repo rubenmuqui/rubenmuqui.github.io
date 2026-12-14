@@ -1,0 +1,201 @@
+---
+import type { Dictionary, Locale } from "@/i18n/types";
+import { getProjectPath } from "@/i18n/routes";
+import type { ProjectRecord } from "@/lib/projects";
+import { getRecordMetrics } from "@/lib/record-metrics";
+
+interface Props {
+  projects: ProjectRecord[];
+  activeSlug: string;
+  locale: Locale;
+  dict: Dictionary;
+}
+
+const { projects, activeSlug, locale, dict } = Astro.props;
+
+interface FillerSleeve {
+  w: string;
+  bg: string;
+  lean: string;
+  h: string;
+}
+
+const FILLER_TONES = [
+  "#1d1916",
+  "#261f1a",
+  "#1b201c",
+  "#291c1a",
+  "#191c22",
+  "#2e241b",
+  "#161311",
+  "#24201c",
+] as const;
+
+const FILLER_WIDTHS = ["4px", "5px", "3px", "6px", "4px", "5px", "3px", "6px"] as const;
+const SIDE_LEANS = [
+  "-4.2deg",
+  "-3.1deg",
+  "-1.8deg",
+  "0.4deg",
+  "2.1deg",
+  "-2.4deg",
+  "3.2deg",
+  "-0.8deg",
+] as const;
+const MAIN_LEFT_LEANS = ["-2.4deg", "-1.6deg", "-1.1deg", "-0.5deg", "0deg", "0deg"] as const;
+const MAIN_RIGHT_LEANS = ["0deg", "0deg", "0.6deg", "1.3deg", "2.0deg", "2.6deg"] as const;
+
+function makeFillerWall(
+  count: number,
+  seedOffset: number,
+  leans: readonly string[],
+  singleAdjacentCount = 0
+): FillerSleeve[] {
+  return Array.from({ length: count }, (_, i) => {
+    const seed = seedOffset + i;
+    return {
+      w: FILLER_WIDTHS[seed % FILLER_WIDTHS.length],
+      bg: FILLER_TONES[(seed * 3 + i) % FILLER_TONES.length],
+      lean: leans[(seed + i) % leans.length],
+      h: i < singleAdjacentCount ? "86%" : "100%",
+    };
+  });
+}
+
+const outerLeftFillers = makeFillerWall(76, 3, SIDE_LEANS);
+const mainLeftFillers = makeFillerWall(80, 0, MAIN_LEFT_LEANS);
+const mainRightFillers = makeFillerWall(80, 17, MAIN_RIGHT_LEANS, 2);
+const outerRightFillers = makeFillerWall(76, 29, SIDE_LEANS);
+---
+
+<div class="shelf-stand">
+  <div class="shelf-cubby shelf-cubby--side" aria-hidden="true">
+    <div class="shelf-fill-wall shelf-fill-wall--full">
+      {outerLeftFillers.map((f) => (
+        <span
+          class="filler-sleeve"
+          style={`--f-w: ${f.w}; --f-bg: ${f.bg}; --f-lean: ${f.lean}; --f-h: ${f.h};`}
+        ></span>
+      ))}
+    </div>
+  </div>
+
+  <span class="shelf-divider" aria-hidden="true"></span>
+
+  <div class="shelf-cubby shelf-cubby--main">
+    <div class="shelf-fill-wall shelf-fill-wall--left" aria-hidden="true">
+      {mainLeftFillers.map((f) => (
+        <span
+          class="filler-sleeve"
+          style={`--f-w: ${f.w}; --f-bg: ${f.bg}; --f-lean: ${f.lean}; --f-h: ${f.h};`}
+        ></span>
+      ))}
+    </div>
+
+    <ol class="record-wall__grid" role="list" aria-label={dict.a11y.recordWallLabel}>
+      {projects.map((project, index) => {
+        const href = getProjectPath(locale, project.slug);
+        const metrics = getRecordMetrics(project.data.format);
+        const isCurrent = project.slug === activeSlug;
+
+        return (
+          <li
+            class="record-wall__slot"
+            data-format={project.data.format}
+            data-edition={project.data.edition.type}
+          >
+            <a
+              href={href}
+              class="wall-record"
+              data-crate-record
+              data-record-index={index}
+              data-slug={project.slug}
+              data-format={project.data.format}
+              data-on-platter={isCurrent ? "true" : "false"}
+              aria-current={isCurrent ? "true" : undefined}
+              style={`--record-color: ${project.data.spine};`}
+            >
+              <span class="wall-record__jacket">
+                <span
+                  class="shelf-spine"
+                  data-format={project.data.format}
+                  data-edition={project.data.edition.type}
+                  style={`--spine-color: ${project.data.spine}; view-transition-name: sleeve-${project.slug};`}
+                  aria-hidden="true"
+                >
+                  <span class="shelf-spine__cat">{project.data.cat}</span>
+                  <span class="shelf-spine__title">{project.data.name}</span>
+                  <span class="shelf-spine__dot"></span>
+                </span>
+              </span>
+              <span class="visually-hidden">
+                {project.data.name} — {project.data.cat}, {metrics.rpm} RPM, {project.data.role[locale]}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+
+    <div class="shelf-fill-wall shelf-fill-wall--right" aria-hidden="true">
+      {mainRightFillers.map((f) => (
+        <span
+          class="filler-sleeve"
+          style={`--f-w: ${f.w}; --f-bg: ${f.bg}; --f-lean: ${f.lean}; --f-h: ${f.h};`}
+        ></span>
+      ))}
+    </div>
+  </div>
+
+  <span class="shelf-divider" aria-hidden="true"></span>
+
+  <div class="shelf-cubby shelf-cubby--side" aria-hidden="true">
+    <div class="shelf-fill-wall shelf-fill-wall--full">
+      {outerRightFillers.map((f) => (
+        <span
+          class="filler-sleeve"
+          style={`--f-w: ${f.w}; --f-bg: ${f.bg}; --f-lean: ${f.lean}; --f-h: ${f.h};`}
+        ></span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<div class="shelf-plank shelf-plank--ledge" aria-hidden="true"></div>
+
+<ul class="shelf-index" role="list">
+  {projects.map((project) => {
+    const href = getProjectPath(locale, project.slug);
+    const metrics = getRecordMetrics(project.data.format);
+    const isCurrent = project.slug === activeSlug;
+
+    return (
+      <li
+        class="shelf-index__item"
+        data-index-item={project.slug}
+        data-on-platter={isCurrent ? "true" : "false"}
+        style={`--record-color: ${project.data.spine};`}
+      >
+        <span class="wall-record__cat">
+          <span>{project.data.cat} · {metrics.rpm} RPM</span>
+        </span>
+        <span class="wall-record__name">{project.data.name}</span>
+        <span class="wall-record__role">{project.data.role[locale]}</span>
+        <div class="shelf-index__footer">
+          <a
+            href={href}
+            class="wall-record__open-link"
+            data-open-record-direct={project.slug}
+            aria-label={`${dict.station.openRecord} ${project.data.name}`}
+          >
+            {dict.station.openRecord} →
+          </a>
+          <span class="shelf-index__platter">
+            <span class="status-dot wall-record__platter-dot" aria-hidden="true"></span>
+            <span>{dict.station.onPlatterBadge}</span>
+          </span>
+        </div>
+      </li>
+    );
+  })}
+</ul>

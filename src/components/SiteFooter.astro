@@ -1,0 +1,16 @@
+---
+import type { Dictionary } from "@/i18n/types";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>{dict.backCover.colophon}</span>
+    <a href="#main-content">{dict.backCover.backToTop} ↑</a>
+  </div>
+</footer>

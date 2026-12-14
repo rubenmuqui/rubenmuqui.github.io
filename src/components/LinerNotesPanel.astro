@@ -1,0 +1,54 @@
+---
+import type { Dictionary, Locale } from "@/i18n/types";
+import { getProjectPath } from "@/i18n/routes";
+import type { ProjectRecord } from "@/lib/projects";
+import { getRecordMetrics } from "@/lib/record-metrics";
+import TagList from "./ui/TagList.astro";
+
+interface Props {
+  project: ProjectRecord;
+  locale: Locale;
+  dict: Dictionary;
+}
+
+const { project, locale, dict } = Astro.props;
+const href = getProjectPath(locale, project.slug);
+const metrics = getRecordMetrics(project.data.format);
+---
+
+<div
+  class="liner-panel"
+  data-liner-panel
+  style={`--active-color: ${project.data.spine};`}
+>
+  <p class="mono-cat liner-panel__cat" data-station-cat>
+    {project.data.cat} · {project.data.year} · {metrics.shortLabel}
+  </p>
+
+  <h2 class="liner-panel__title" data-station-title>
+    {project.data.name}
+  </h2>
+
+  <p class="liner-panel__role" data-station-role>
+    {project.data.role[locale]}
+  </p>
+
+  <ul class="liner-panel__highlights" role="list" data-station-highlights>
+    {project.data.highlights.map((item) => (
+      <li>{item[locale]}</li>
+    ))}
+  </ul>
+
+  <TagList items={project.data.tags} class="liner-panel__tags" data-station-tags />
+
+  <div class="liner-panel__actions">
+    <a
+      href={href}
+      class="btn btn--primary"
+      data-station-open
+      aria-label={`${dict.station.openRecord} ${project.data.name}`}
+    >
+      {dict.station.openRecord} →
+    </a>
+  </div>
+</div>

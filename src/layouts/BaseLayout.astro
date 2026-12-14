@@ -1,0 +1,158 @@
+---
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+
+import instrumentSerifWoff2 from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
+import interLatin400Woff2 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+import "@/styles/record.css";
+import "@/styles/station.css";
+import "@/styles/record-page.css";
+import "@/styles/sections.css";
+
+import type { Dictionary, Locale } from "@/i18n/types";
+import { translateRoute } from "@/i18n/routes";
+import Header from "@/components/Header.astro";
+
+interface Props {
+  locale: Locale;
+  dict: Dictionary;
+  title?: string;
+  description?: string;
+  currentPath: string;
+}
+
+const {
+  locale,
+  dict,
+  title = dict.meta.siteTitle,
+  description = dict.meta.siteDescription,
+  currentPath,
+} = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://rubenmuqui.github.io";
+const esUrl = `${siteOrigin}${translateRoute(currentPath, "es")}`;
+const enUrl = `${siteOrigin}${translateRoute(currentPath, "en")}`;
+const canonicalUrl = locale === "en" ? enUrl : esUrl;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={instrumentSerifWoff2}
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={interLatin400Woff2}
+      crossorigin
+    />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={dict.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={locale === "en" ? "es_ES" : "en_US"} />
+
+    <noscript>
+      <style>
+        .vinyl-disc .vinyl-galleta,
+        .vinyl-disc .vinyl-disc__spin-grooves {
+          animation: none !important;
+        }
+        [data-spin-toggle],
+        [data-panel-spin-toggle],
+        [data-platter-prev],
+        [data-platter-next],
+        .turntable-disc-cue,
+        .view-switcher,
+        [data-view-tab],
+        .sleeve-extracted-disc,
+        .coursework-chevron,
+        [data-copy-email] {
+          display: none !important;
+        }
+        .coursework-panel[hidden] {
+          display: block !important;
+        }
+        #discografia,
+        #contacto {
+          content-visibility: visible !important;
+        }
+        .sleeve-stage {
+          display: flex !important;
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+        .sleeve-jacket-wrap {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+          visibility: visible !important;
+          padding-right: 0 !important;
+        }
+        .sleeve-flipper {
+          display: flex !important;
+          flex-direction: column;
+          gap: 1.5rem;
+          transform: none !important;
+        }
+        .sleeve-face {
+          display: block !important;
+          position: static !important;
+        }
+        .sleeve-face--b {
+          transform: none !important;
+          backface-visibility: visible !important;
+        }
+        .label-zoom-stage {
+          position: static !important;
+          opacity: 1 !important;
+          pointer-events: auto !important;
+          transform: none !important;
+          margin-top: 1.5rem;
+        }
+        .label-zoom-vinyl {
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="room-shell">
+    <Header locale={locale} dict={dict} currentPath={currentPath} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <div
+      id="polite-announcer"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="visually-hidden"
+    ></div>
+  </body>
+</html>

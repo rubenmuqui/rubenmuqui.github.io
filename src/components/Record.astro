@@ -1,0 +1,99 @@
+---
+import type { EditionConfig, ProjectFrontmatter } from "@/lib/project-schema";
+import { getRecordMetrics } from "@/lib/record-metrics";
+
+interface Props {
+  variant?: "disc-only";
+  hideLabelText?: boolean;
+  slug: string;
+  name: string;
+  cat: string;
+  year: number;
+  spine: string;
+  format: ProjectFrontmatter["format"];
+  edition?: EditionConfig;
+  spinning?: boolean;
+  id?: string;
+}
+
+const {
+  slug,
+  hideLabelText = false,
+  cat,
+  year,
+  spine,
+  format,
+  edition = { type: "standard" },
+  spinning = false,
+  id,
+} = Astro.props;
+
+const metrics = getRecordMetrics(format);
+const isSpecial = edition.type === "special";
+const finish = isSpecial ? edition.vinyl : "classic";
+const c1 = isSpecial ? edition.colors[0] : "#0a0a0a";
+const c2 = isSpecial ? (edition.colors[1] ?? edition.colors[0]) : "#0a0a0a";
+const c3 = isSpecial ? (edition.colors[2] ?? c2) : "#0a0a0a";
+const discStyle = isSpecial
+  ? `--vinyl-c1: ${c1}; --vinyl-c2: ${c2}; --vinyl-c3: ${c3};`
+  : undefined;
+const marbleFilterId = `vinyl-marble-${slug}`;
+---
+
+<div
+  id={id}
+  class="vinyl-disc"
+  data-disc
+  data-spinning={spinning ? "true" : "false"}
+  data-rpm={metrics.rpm === "45" ? "45" : "33"}
+  data-edition={edition.type}
+  data-vinyl-finish={finish}
+  style={discStyle}
+  aria-hidden="true"
+>
+  {isSpecial && (finish === "marbled" || finish === "splatter") && (
+    <svg class="vinyl-disc__fx" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <filter id={marbleFilterId}>
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={finish === "splatter" ? "0.08" : "0.028"}
+            numOctaves="3"
+            seed="7"
+          />
+          <feColorMatrix type="saturate" values="1.6" />
+        </filter>
+      </defs>
+      <circle cx="100" cy="100" r="99" fill={c1} />
+      <circle
+        cx="100"
+        cy="100"
+        r="99"
+        fill={c2}
+        opacity="0.65"
+        filter={`url(#${marbleFilterId})`}
+      />
+    </svg>
+  )}
+  <div class="vinyl-disc__spin-grooves"></div>
+  <div class="vinyl-disc__tracks"></div>
+  <div class="vinyl-disc__runout"></div>
+
+  <div class="vinyl-galleta" style={`--galleta-bg: ${spine};`}>
+    <span class="vinyl-galleta__top-band">
+      {!hideLabelText && <span class="vinyl-galleta__side">SIDE A</span>}
+    </span>
+    <span class="vinyl-galleta__ring"></span>
+    <span class="vinyl-galleta__spindle"></span>
+    <span class="vinyl-galleta__bottom">
+      {!hideLabelText && (
+        <>
+          <span class="vinyl-galleta__cat" data-disc-cat>{cat}</span>
+          <span class="vinyl-galleta__year" data-disc-year>
+            {year} · {metrics.rpm}
+          </span>
+        </>
+      )}
+    </span>
+  </div>
+</div>

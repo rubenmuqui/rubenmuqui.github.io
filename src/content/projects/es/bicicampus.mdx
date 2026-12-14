@@ -1,0 +1,60 @@
+---
+cat: "RMQ-005"
+order: 5
+name: "BiciCampus"
+year: 2026
+format: "single"
+spine: "#2E3566"
+nowPlaying: false
+role:
+  es: "sistema SDD multiagente · 2.º NTT DATA × UPV (hackathon)"
+  en: "multi-agent SDD system · 2nd NTT DATA × UPV (hackathon)"
+summary:
+  es: "Orquestador multiagente Spec-Driven en Claude Code y OpenSpec: 2.º de 7 equipos con el menor gasto API (~1,40 $/historia)."
+  en: "Spec-Driven multi-agent orchestrator in Claude Code and OpenSpec: 2nd of 7 teams with the lowest API spend (~$1.40/story)."
+highlights:
+  - es: "2.º / 7 equipos y menor gasto API (~1,40 $/historia, 10,31 $ en mi máquina)"
+    en: "2nd / 7 teams & #1 lowest API spend (~$1.40/story, $10.31 on my machine)"
+  - es: "/ciclo (6 subagentes, 8 skills) · 27 cambios OpenSpec archivados y 15 specs vivas"
+    en: "/ciclo (6 subagents, 8 skills) · 27 archived OpenSpec changes & 15 living specs"
+  - es: "CR1 por 8,77 $ · 236 tests 1:1 a CA · 65 PRs mergeadas y 249 commits en main"
+    en: "CR1 for $8.77 · 236 1:1 AC tests · 65 merged PRs & 249 commits on main"
+edition:
+  type: "standard"
+art: "multiagent"
+gallery:
+  - src: "/projects/bicicampus/ciclo-diagram-es.svg"
+    width: 1024
+    height: 508
+    alt:
+      es: "Diagrama del pipeline /ciclo desde Epic o CR hasta la memoria compartida en Git con tres puertas humanas y bucles de retorno al primer eslabón roto."
+      en: "Diagram of the /ciclo pipeline from Epic or CR to Shared Git Memory with three human gates and feedback loops returning to the first broken link."
+    caption:
+      es: "Orquestación /ciclo: contratos por rutas, enrutado Sonnet/Haiku, 3 puertas humanas y retorno al primer eslabón roto."
+      en: "/ciclo orchestration: file-path contracts, Sonnet/Haiku routing, 3 human gates, and feedback to the first broken link."
+tags: ["Claude Code", "OpenSpec", "Multi-Agent SDD", "TypeScript", "GitHub Actions", "Vitest"]
+links:
+  repo: "https://github.com/Fog-coder/bicicampus-hackathon"
+tech:
+  - k: { es: "Orquestación", en: "Orchestration" }
+    v: "Claude Code (/ciclo, 6 agentes, 8 skills)"
+  - k: { es: "Specs SDD", en: "SDD Specs" }
+    v: "OpenSpec (27 archivados, 15 specs vivas)"
+  - k: { es: "Verificación", en: "Verification" }
+    v: "TDD rojo + 236 tests 1:1 + 3 puertas"
+  - k: { es: "Coste y CI", en: "Cost & CI" }
+    v: "Sonnet+Haiku (~1,40 $/historia) · gh + Actions"
+status: "publicado"
+---
+
+## Cara A
+
+En el Hackathon de Ingeniería Agéntica NTT DATA × UPV (1–3 dic 2026) obtuvimos el 2.º puesto de 7 equipos y el menor gasto API, usando BiciCampus como dominio de prueba limpio (sin IA en el producto) para validar el flujo multiagente.
+
+El comando `/ciclo` coordina 6 subagentes y 8 skills pasando únicamente rutas sobre `openspec/specs/` como fuente única de verdad (27 cambios archivados, 15 specs vivas, 65 PRs y 249 commits en `main`), resolviendo también el cambio CR1 en mitad del hackathon por 8,77 $.
+
+## Cara B
+
+Sobre un monorepo desechable (`Express 5 + SQLite + Zod`, `React + Vite`, `Vitest + Supertest`), `test-creator` redacta 236 tests 1:1 (`[US-<n>] CA<m>`) en rojo antes de implementar y `code-reviewer` devuelve errores al primer eslabón roto (`spec → tests → código`, máx. 2 ciclos). Tres puertas humanas protegen historias, `spec + design` (`Interface & Test Data`), CR1 (`ADDED`/`MODIFIED`/`REMOVED`) y merge con memoria en `.claude/memory/` y mínimo privilegio (`sin Bash`, `sin Edit`, `.claude/settings.json`).
+
+El mínimo gasto API vino de enrutar Sonnet solo a razonamiento abierto y Haiku a ejecución y revisión —sin Opus, bajando de 1,62 $ a 1,16–1,49 $ por historia—, junto a una autoauditoría de 6 puntos en `spec-creator`, tests de UI en Vitest + `@testing-library/react` (`jsdom` + `fetch` mockeado, 1,16 $/pantalla) y el hook `budget.js` con aviso sobre el 90 % (10,31 $ gastados, 21 % de 50 $).

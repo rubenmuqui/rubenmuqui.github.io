@@ -1,0 +1,47 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import RecordPage from "@/components/RecordPage.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { es } from "@/i18n/es";
+import { en } from "@/i18n/en";
+import { getProjectPath } from "@/i18n/routes";
+import type { Locale } from "@/i18n/types";
+import type { ProjectRecord } from "@/lib/projects";
+
+interface Props {
+  locale: Locale;
+  project: ProjectRecord;
+  projects: ProjectRecord[];
+}
+
+const { locale, project, projects } = Astro.props;
+const dict = locale === "en" ? en : es;
+const currentPath = getProjectPath(locale, project.slug);
+const pageTitle = `${project.data.name} (${project.data.cat}) — ${dict.meta.projectTitleSuffix}`;
+const pageDescription = project.data.summary[locale];
+
+const currentIndex = Math.max(
+  0,
+  projects.findIndex((item) => item.slug === project.slug)
+);
+const prevProject =
+  projects[(currentIndex - 1 + projects.length) % projects.length];
+const nextProject = projects[(currentIndex + 1) % projects.length];
+---
+
+<BaseLayout
+  locale={locale}
+  dict={dict}
+  title={pageTitle}
+  description={pageDescription}
+  currentPath={currentPath}
+>
+  <RecordPage
+    locale={locale}
+    project={project}
+    prevProject={prevProject}
+    nextProject={nextProject}
+    dict={dict}
+  />
+  <SiteFooter dict={dict} />
+</BaseLayout>

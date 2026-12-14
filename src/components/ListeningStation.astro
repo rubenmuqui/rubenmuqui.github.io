@@ -1,0 +1,99 @@
+---
+import type { Dictionary, Locale } from "@/i18n/types";
+import { GITHUB_URL, LINKEDIN_URL, getProjectPath } from "@/i18n/routes";
+import type { ProjectRecord } from "@/lib/projects";
+import { getRecordMetrics } from "@/lib/record-metrics";
+import Turntable from "./Turntable.astro";
+import LinerNotesPanel from "./LinerNotesPanel.astro";
+import RecordWall from "./RecordWall.astro";
+import ExternalLink from "./ui/ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+  dict: Dictionary;
+  nowPlaying: ProjectRecord;
+  projects: ProjectRecord[];
+}
+
+const { locale, dict, nowPlaying, projects } = Astro.props;
+
+const stationCatalog = projects.map((project) => {
+  const metrics = getRecordMetrics(project.data.format);
+  return {
+    slug: project.slug,
+    href: getProjectPath(locale, project.slug),
+    cat: project.data.cat,
+    year: project.data.year,
+    format: project.data.format,
+    shortLabel: metrics.shortLabel,
+    rpm: metrics.rpm,
+    name: project.data.name,
+    spine: project.data.spine,
+    edition: project.data.edition,
+    role: project.data.role[locale],
+    highlights: project.data.highlights.map((h) => h[locale]),
+    tags: project.data.tags,
+    openAriaLabel: `${dict.station.openRecord} ${project.data.name}`,
+  };
+});
+---
+
+<section
+  id="estante"
+  class="section section--station"
+  data-station-root
+  data-station-state="playing"
+  data-station-slug={nowPlaying.slug}
+>
+  <div class="container">
+    <header class="station-intro">
+      <div class="station-intro__copy">
+        <h1 class="heading-hero">
+          {dict.station.headline}
+        </h1>
+        <p class="prose station-lead">{dict.station.lead}</p>
+      </div>
+
+      <div class="station-intro__links">
+        <ExternalLink href={GITHUB_URL} variant="ghost" class="station-intro__link">
+          GitHub
+        </ExternalLink>
+        <ExternalLink href={LINKEDIN_URL} variant="ghost" class="station-intro__link">
+          LinkedIn
+        </ExternalLink>
+      </div>
+    </header>
+
+    <div class="station-deck-row">
+      <Turntable project={nowPlaying} locale={locale} dict={dict} />
+      <LinerNotesPanel project={nowPlaying} locale={locale} dict={dict} />
+    </div>
+
+    <div class="vinyl-rack">
+      <div class="vinyl-rack__header">
+        <h2 class="kicker">{dict.station.wallHeading}</h2>
+        <p class="prose vinyl-rack__instruction">{dict.station.wallInstruction}</p>
+        <p class="vinyl-rack__mobile-hint">{dict.station.mobileHint}</p>
+      </div>
+
+      <div class="vinyl-rack__frame">
+        <div class="shelf-plank shelf-plank--top" aria-hidden="true"></div>
+        <RecordWall
+          projects={projects}
+          activeSlug={nowPlaying.slug}
+          locale={locale}
+          dict={dict}
+        />
+        <div class="vinyl-rack__rail" aria-hidden="true">
+          <span class="vinyl-rack__plaque">12&Prime; LP · 33⅓ RPM · 10&Prime; 45 RPM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-station-catalog set:html={JSON.stringify(stationCatalog)} />
+</section>
+
+<script>
+  import { initListeningStation } from "@/lib/station-controller";
+  initListeningStation();
+</script>

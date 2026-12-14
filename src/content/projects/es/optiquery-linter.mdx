@@ -1,0 +1,62 @@
+---
+cat: "RMQ-002"
+order: 2
+name: "OptiQuery Linter"
+year: 2026
+format: "lp"
+spine: "#0B3B49"
+nowPlaying: false
+role:
+  es: "linter AST de consultas"
+  en: "AST query linter"
+summary:
+  es: "Linter estático en npm para TypeScript que detecta antipatrones de Prisma y SQL crudo antes de llegar a producción."
+  en: "Static analyzer on npm for TypeScript catching Prisma and raw SQL anti-patterns before they reach production."
+highlights:
+  - es: "CLI optiquery y API ESM publicados en npm (v1.0.1)"
+    en: "optiquery CLI & ESM API published on npm (v1.0.1)"
+  - es: "11 reglas AST (6 Prisma, 5 SQL) con --fix en 2 reglas"
+    en: "11 AST rules (6 Prisma, 5 SQL) with --fix on 2 rules"
+  - es: "Supresión por línea y 33 tests con Vitest"
+    en: "Line-level suppression & 33 automated Vitest tests"
+edition:
+  type: "standard"
+art: "optiquery"
+brand:
+  mark: "/projects/optiquery-linter/mark-dark.svg"
+  wordmark: "/projects/optiquery-linter/wordmark-dark.svg"
+  accent: "#2EE58B"
+demoVideo:
+  src: "/projects/optiquery-linter/demo.mp4"
+  webm: "/projects/optiquery-linter/demo.webm"
+  poster: "/projects/optiquery-linter/poster.webp"
+  caption:
+    es: "Demo en terminal (24s): detección AST en Prisma y SQL, reescritura automática con --fix y verificación limpia."
+    en: "Terminal demo (24s): Prisma & SQL AST detection, --fix auto-rewrites, and clean pass verification."
+tags: ["TypeScript", "ts-morph", "node-sql-parser", "npm", "Vitest", "Prisma"]
+links:
+  repo: "https://github.com/rubenmuqui/optiquery-linter"
+  demo: "https://www.npmjs.com/package/optiquery-linter"
+tech:
+  - k: { es: "Análisis", en: "Parsing" }
+    v: "ts-morph AST + node-sql-parser"
+  - k: { es: "Reglas", en: "Rules" }
+    v: "11 reglas (6 Prisma, 5 SQL) + --fix"
+  - k: { es: "Salida", en: "Reporters" }
+    v: "CLI (cac/chalk) + JSON para CI/CD"
+  - k: { es: "Tests", en: "Testing" }
+    v: "33 tests en Vitest + bundle tsup"
+status: "publicado"
+---
+
+## Cara A
+
+Los ORM como Prisma y las consultas SQL en crudo (`$queryRaw`, `$executeRaw` o llamadas `*query(...)`) facilitan colar regresiones silenciosas de rendimiento: bucles N+1, `findMany()` sin límite, `SELECT *`, `ORDER BY RAND()` o mutaciones `UPDATE`/`DELETE` sin `WHERE`.
+
+OptiQuery analiza proyectos TypeScript de forma estática sin conectarse a ninguna base de datos ni instrumentar el runtime. Funciona al instante con `npx optiquery-linter analyze ./src`, admite supresión puntual mediante `// optiquery-disable-next-line` y bloquea pull requests en CI/CD por código de salida.
+
+## Cara B
+
+El núcleo desacopla `OptiQueryEngine` (con `analyzePath` y análisis en memoria `analyzeCode`), un registro con 11 reglas por defecto en `recommendedRules` (6 de Prisma y 5 de SQL crudo parseado con `node-sql-parser`), y reporters intercambiables (`ConsoleReporter` y `JsonReporter`).
+
+El modo `--fix` reescribe el AST de forma conservadora en las dos reglas autocorregibles (`prisma/no-unbounded-query` añade `{ take: 100 }` y `prisma/no-deprecated-find-one` migra `findOne` a `findUnique`). Se distribuye en npm como CLI (`cac` + `chalk`) y API ESM empaquetada con `tsup` y validada por 33 tests en Vitest.

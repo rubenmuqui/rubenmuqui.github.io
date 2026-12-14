@@ -1,0 +1,52 @@
+---
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  links: {
+    repo?: string;
+    demo?: string;
+  };
+  labels: {
+    repo: string;
+    demo: string;
+    noPublicLinks?: string;
+  };
+  appearance?: "buttons" | "pills";
+  class?: string;
+}
+
+const {
+  links,
+  labels,
+  appearance = "buttons",
+  class: className,
+} = Astro.props;
+
+const isPills = appearance === "pills";
+const hasAnyLink = Boolean(links.repo || links.demo);
+---
+
+<div class:list={[isPills ? "zoom-galleta__actions" : "cta-row", className]}>
+  {links.repo && (
+    <ExternalLink
+      href={links.repo}
+      variant={isPills ? "zoom-primary" : "primary"}
+    >
+      {labels.repo}
+    </ExternalLink>
+  )}
+  {links.demo && (
+    <ExternalLink
+      href={links.demo}
+      variant={isPills ? "zoom" : "ghost"}
+    >
+      {labels.demo}
+    </ExternalLink>
+  )}
+  {!isPills && !hasAnyLink && labels.noPublicLinks && (
+    <span class="mono-cat record-private-note">
+      {labels.noPublicLinks}
+    </span>
+  )}
+  <slot />
+</div>

@@ -1,0 +1,57 @@
+---
+cat: "RMQ-004"
+order: 4
+name: "MercadITo"
+year: 2026
+format: "single"
+spine: "#7B4B16"
+nowPlaying: false
+role:
+  es: "lista de compra, recetas e IA (hackathon)"
+  en: "shopping list, recipes & AI (hackathon)"
+summary:
+  es: "App full-stack de lista de la compra por pasillos de Mercadona, comunidad de recetas y chatbot IA con búsqueda difusa sobre SQLite."
+  en: "Full-stack Mercadona aisle-based shopping list, community recipes, and fuzzy-matching AI cooking assistant backed by SQLite."
+highlights:
+  - es: "Multilistas por pasillos, presupuesto y compartir WhatsApp"
+    en: "Multi-lists by store aisle, live budget & WhatsApp share"
+  - es: "Recetas de comunidad y paso de ingredientes faltantes al carrito"
+    en: "Community recipes & one-click missing ingredients to cart"
+  - es: "Chatbot Groq + fuzzy matching (thefuzz) y CI en GitHub Actions"
+    en: "Groq AI chatbot + thefuzz matching & GitHub Actions CI"
+edition:
+  type: "standard"
+art: "mercadito"
+# Ready for visual identity & Side B demo assets under public/projects/mercadito/
+# brand:
+#   coverImage: "/projects/mercadito/cover.png"
+#   accent: "#E29B4B"
+# demoVideo:
+#   src: "/projects/mercadito/demo.mp4"
+#   poster: "/projects/mercadito/poster.jpg"
+tags: ["React 19", "TypeScript", "FastAPI", "SQLite", "Groq API", "Tailwind CSS"]
+links:
+  repo: "https://github.com/Ballenarcas/MercadonaIT-Aceituna"
+tech:
+  - k: { es: "Frontend", en: "Frontend" }
+    v: "React 19 + TypeScript + Tailwind v4"
+  - k: { es: "Backend", en: "Backend" }
+    v: "FastAPI REST + SQLite (6 routers)"
+  - k: { es: "IA y búsqueda", en: "AI & Search" }
+    v: "Groq + thefuzz / RapidFuzz (SQLite fallback)"
+  - k: { es: "Calidad", en: "Quality" }
+    v: "pytest + Vitest + oxlint on GitHub Actions"
+status: "publicado"
+---
+
+## Side A
+
+Planning weekly groceries, tracking live cart spend, and deciding what to cook with leftover fridge ingredients usually ends up scattered across plain notes and recipe sites disconnected from real store items.
+
+Built during a 2026 hackathon, MercadITo combines multi-list grocery planning grouped by Mercadona aisles and private labels (Hacendado, Bosque Verde, Deliplus, Compy) with live budget stats, WhatsApp sharing, a community recipe feed, and an AI assistant that recommends dishes and drops missing ingredients straight into your active list.
+
+## Side B
+
+The FastAPI and SQLite backend exposes six routers (`/lists`, `/items`, `/categories`, `/catalog`, `/recipes`, and `/chat`) powered by an accent- and plural-aware fuzzy-matching service (`thefuzz` and `RapidFuzz`) that matches Spanish ingredient phrasing, edits shopping list JSON, and degrades cleanly to deterministic database replies when no Groq API key is configured.
+
+The React 19, TypeScript, and Tailwind CSS v4 frontend talks to the API through a typed client, backed by a GitHub Actions CI matrix running `pytest` on Python 3.11/3.12 alongside `oxlint`, `Vitest`, and Vite production builds on Node 20/22.

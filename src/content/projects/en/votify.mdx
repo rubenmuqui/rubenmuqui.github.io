@@ -1,0 +1,57 @@
+---
+cat: "RMQ-003"
+order: 3
+name: "Votify"
+year: 2025
+format: "lp"
+spine: "#1E4D3F"
+nowPlaying: false
+role:
+  es: "plataforma de votación y evaluación"
+  en: "voting & grading platform"
+summary:
+  es: "Aplicación web de evaluación y votaciones con arquitectura Strategy/Observer en Spring Boot y feedback con Gemini."
+  en: "Grading and voting web app built with Strategy/Observer patterns in Spring Boot and automated Gemini feedback."
+highlights:
+  - es: "Patrones Strategy y Observer en Spring Boot"
+    en: "Strategy & Observer patterns in Spring Boot"
+  - es: "Feedback automatizado con cliente Gemini API"
+    en: "Automated feedback via custom Gemini client"
+  - es: "Suite JUnit mock y despliegue en Docker"
+    en: "JUnit mock test suite & Dockerized build"
+edition:
+  type: "standard"
+art: "votify"
+# Ready for visual identity & Side B demo assets under public/projects/votify/
+# brand:
+#   coverImage: "/projects/votify/cover.png"
+#   accent: "#E29B4B"
+# demoVideo:
+#   src: "/projects/votify/demo.mp4"
+#   poster: "/projects/votify/poster.jpg"
+tags: ["Java", "Spring Boot", "Docker", "Maven", "Gemini API", "JUnit"]
+links:
+  repo: "https://github.com/Rikyola7w7/Votify_Microslop_-M11.05-"
+tech:
+  - k: { es: "Backend", en: "Backend" }
+    v: "Java + Spring Boot + Maven"
+  - k: { es: "Patrones", en: "Patterns" }
+    v: "Strategy (rankings) & Observer (events)"
+  - k: { es: "Feedback IA", en: "AI Feedback" }
+    v: "Custom Gemini API client"
+  - k: { es: "Calidad", en: "Testing" }
+    v: "JUnit mock suite & Docker"
+status: "publicado"
+---
+
+## Side A
+
+Evaluating peer projects across varied rubrics calls for interchangeable scoring algorithms, strict session state transitions, and timely qualitative feedback that scales beyond manual grading.
+
+Votify structures events, voting rounds, and evaluated submissions inside a collaborative platform where ranking rules swap cleanly and participants receive automated review notes on their work.
+
+## Side B
+
+Co-developed with a Java Spring Boot backend built with Maven and containerized in Docker. We applied the Strategy pattern to swap dynamic ranking algorithms and the Observer pattern to decouple session lifecycle event handling.
+
+Gemini API integration lives behind a dedicated client with explicit error handling, while JUnit test suites verify mock repositories, business rules, and session state transitions.

@@ -1,0 +1,1206 @@
+@keyframes shelf-float-2d {
+  0%,
+  100% {
+    transform: translateY(-27px);
+  }
+  50% {
+    transform: translateY(-33px);
+  }
+}
+
+@keyframes shelf-float-gentle {
+  0%,
+  100% {
+    transform: translateY(-25px);
+  }
+  50% {
+    transform: translateY(-29px);
+  }
+}
+
+@layer components {
+  /* ==========================================================================
+     LISTENING STATION — Direct-on-Canvas Turntable + Floating Vinyl Rack
+     ========================================================================== */
+  .station-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: clamp(0.75rem, 1.5vw, 1rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (min-width: 640px) {
+    .section--station {
+      padding-block: clamp(1rem, 2vw, 1.45rem) clamp(2.5rem, 4.5vw, 3.75rem);
+    }
+  }
+
+  .station-intro__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 44rem;
+  }
+
+  .station-lead {
+    font-size: var(--text-body);
+    color: var(--ink-soft);
+    line-height: 1.58;
+  }
+
+  .station-intro__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .station-intro__link {
+    min-block-size: var(--control-sm);
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+  }
+
+  @media (max-width: 720px), (pointer: coarse) {
+    .station-intro__link {
+      min-block-size: var(--touch-min);
+    }
+  }
+
+  .station-deck-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.35rem, 3vw, 2.5rem);
+    margin-top: clamp(0.85rem, 1.8vw, 1.2rem);
+    align-items: center;
+  }
+
+  .station-deck-row > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 880px) {
+    .station-deck-row {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(2.5rem, 4.5vw, 4rem);
+    }
+  }
+
+  /* Turntable */
+  .turntable-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .turntable-topline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .turntable-speed {
+    color: var(--muted);
+    font-size: var(--text-micro);
+    letter-spacing: 0.1em;
+  }
+
+  .turntable-deck {
+    position: relative;
+    contain: layout style;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 0.5rem;
+    border-radius: 999px 12px 12px 999px;
+    background: radial-gradient(
+      circle at 42% 50%,
+      color-mix(in oklab, var(--accent) 12%, transparent) 0%,
+      rgba(20, 17, 15, 0.75) 55%,
+      transparent 74%
+    );
+  }
+
+  .turntable-assembly {
+    position: relative;
+    width: min(100%, 20rem);
+    aspect-ratio: 1.18 / 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .turntable-led {
+    position: absolute;
+    bottom: 0.65rem;
+    left: 0.35rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      0 1px 2px rgba(0, 0, 0, 0.7);
+    transition: opacity var(--duration-base) ease-out;
+  }
+
+  [data-station-state="paused"] .turntable-led {
+    opacity: 0.25;
+  }
+
+  .turntable-platter {
+    width: 78%;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    padding: 0.42rem;
+    border-radius: var(--radius-pill);
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(235, 227, 214, 0.42) 0deg 1.8deg,
+      rgba(38, 34, 30, 0.92) 1.8deg 4deg
+    );
+    box-shadow:
+      0 20px 36px rgba(0, 0, 0, 0.85),
+      inset 0 0 0 1px rgba(255, 246, 232, 0.18);
+  }
+
+  .turntable-disc-wrap {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .turntable-disc-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: var(--radius-pill);
+  }
+
+  .turntable-disc-wrap .vinyl-disc {
+    transition: transform var(--duration-fast) ease-out;
+  }
+
+  .turntable-disc-wrap:has(.turntable-disc-link:hover) .vinyl-disc {
+    transform: scale(1.015);
+  }
+
+  .turntable-disc-wrap:has(.turntable-disc-link:active) .vinyl-disc {
+    transform: scale(0.99);
+  }
+
+  .turntable-disc-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 0.5rem;
+    transform: translateX(-50%) translateY(4px);
+    z-index: 3;
+    pointer-events: none;
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--accent);
+    background-color: rgba(15, 14, 13, 0.92);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    color: var(--ink);
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) ease-out,
+      transform var(--duration-fast) ease-out;
+  }
+
+  .turntable-disc-wrap:has(.turntable-disc-link:hover, .turntable-disc-link:focus-visible)
+    .turntable-disc-cue {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .turntable-arm {
+    position: absolute;
+    top: 1%;
+    right: -2%;
+    width: 46%;
+    height: 96%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.82));
+  }
+
+  .tonearm-pivot {
+    transform-origin: 106px 44px;
+    transform: rotate(0deg);
+    transition: transform 620ms var(--ease-mechanical);
+  }
+
+  [data-station-state="playing"] .tonearm-pivot {
+    transform: rotate(28deg);
+  }
+
+  [data-station-state="paused"] .tonearm-pivot {
+    transform: rotate(0deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tonearm-pivot {
+      transition-duration: 140ms;
+    }
+  }
+
+  .turntable-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 0.9rem;
+  }
+
+  .turntable-step-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .turntable-step-btn {
+    min-inline-size: var(--touch-min);
+    min-block-size: var(--touch-min);
+    padding-inline: 0.7rem;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  @media (min-width: 640px) and (pointer: fine) {
+    .turntable-step-btn {
+      min-inline-size: 2.25rem;
+      min-block-size: 2.25rem;
+      padding-inline: 0.55rem;
+    }
+  }
+
+  /* Liner Notes Panel */
+  .liner-panel {
+    min-width: 0;
+    padding-left: 1.35rem;
+    border-left: 3px solid var(--active-color, var(--accent));
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    transition: border-color 240ms ease-out;
+  }
+
+  .liner-panel__cat {
+    color: var(--accent);
+    font-size: var(--text-meta);
+  }
+
+  .liner-panel__title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: var(--text-title);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .liner-panel__role {
+    max-width: var(--prose-max);
+    font-size: var(--text-body);
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .liner-panel__highlights {
+    list-style: none;
+    max-width: var(--prose-max);
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
+    margin-top: 0.25rem;
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-compact);
+    letter-spacing: 0.005em;
+    color: var(--ink);
+  }
+
+  .liner-panel__highlights li {
+    position: relative;
+    padding-left: 1.45rem;
+    text-wrap: balance;
+  }
+
+  .liner-panel__highlights li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--active-color, var(--accent));
+  }
+
+  .liner-panel__tags {
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+  }
+
+  .liner-panel__actions {
+    margin-top: 0.5rem;
+  }
+
+  /* ==========================================================================
+     PHYSICAL VINYL RACK — Slotted Matte-Black & Brushed-Brass Display Rack
+     ========================================================================== */
+  .vinyl-rack {
+    min-width: 0;
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+    scroll-margin-top: 6rem;
+  }
+
+  .vinyl-rack__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .vinyl-rack__instruction {
+    font-size: var(--text-body-sm);
+    color: var(--muted);
+  }
+
+  .vinyl-rack__mobile-hint {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--accent);
+  }
+
+  /* Mid-century walnut collector cabinet — pure 2D sideways shelf */
+  .vinyl-rack__frame {
+    --cabinet-wall: 10px;
+    position: relative;
+    min-width: 0;
+    margin-top: 0.85rem;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-md);
+    border-inline: var(--cabinet-wall) solid var(--walnut-mid);
+    overflow: visible;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 5, 3, 0.72) 0%,
+        rgba(23, 15, 10, 0.34) 24%,
+        rgba(23, 15, 10, 0.28) 76%,
+        rgba(8, 5, 3, 0.68) 100%
+      ),
+      linear-gradient(
+        90deg,
+        var(--walnut-deep) 0%,
+        var(--walnut-dark) 12%,
+        color-mix(in oklab, var(--walnut-dark) 62%, var(--walnut-deep)) 50%,
+        var(--walnut-dark) 88%,
+        var(--walnut-deep) 100%
+      );
+    box-shadow:
+      inset 14px 0 24px -10px rgba(0, 0, 0, 0.85),
+      inset -14px 0 24px -10px rgba(0, 0, 0, 0.85),
+      inset 0 20px 26px -14px rgba(0, 0, 0, 0.92),
+      0 26px 52px -22px rgba(0, 0, 0, 0.92);
+  }
+
+  /* Horizontal-grain walnut planks flush across the cabinet width */
+  .shelf-plank--top,
+  .shelf-plank--ledge {
+    position: relative;
+    margin-inline: calc((0.75rem + var(--cabinet-wall)) * -1);
+    background: linear-gradient(
+      180deg,
+      var(--walnut-light) 0%,
+      var(--walnut-mid) 34%,
+      var(--walnut-grain) 54%,
+      var(--walnut-mid) 74%,
+      var(--walnut-dark) 100%
+    );
+  }
+
+  .shelf-plank--top {
+    z-index: 1;
+    height: 14px;
+    border-radius: 5px 5px 1px 1px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 225, 190, 0.24),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.55),
+      0 10px 18px -6px rgba(0, 0, 0, 0.85);
+  }
+
+  /* Square-cubby mid-century walnut credenza bay packed with razor-thin sideways LPs */
+  .shelf-stand {
+    --shelf-h: 220px;
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .shelf-cubby {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    padding: 2.3rem 0.25rem 0;
+    overflow: visible;
+  }
+
+  .shelf-cubby--main {
+    flex: 1 1 auto;
+    background: radial-gradient(
+      60% 80% at 50% 65%,
+      color-mix(in oklab, var(--accent) 8%, transparent),
+      transparent 75%
+    );
+  }
+
+  .shelf-cubby--side,
+  .shelf-divider {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .shelf-stand {
+      --shelf-h: 204px;
+      display: grid;
+      grid-template-columns: 1fr 12px 1.18fr 12px 1fr;
+      align-items: stretch;
+    }
+
+    .shelf-cubby--side {
+      display: flex;
+    }
+
+    .shelf-divider {
+      display: block;
+      width: 12px;
+      align-self: stretch;
+      background: linear-gradient(
+        90deg,
+        var(--walnut-dark) 0%,
+        var(--walnut-light) 26%,
+        var(--walnut-mid) 68%,
+        var(--walnut-deep) 100%
+      );
+      box-shadow:
+        -6px 0 14px -4px rgba(0, 0, 0, 0.82),
+        6px 0 14px -4px rgba(0, 0, 0, 0.82),
+        inset 1px 0 0 rgba(255, 224, 186, 0.16);
+      pointer-events: none;
+      z-index: 2;
+    }
+  }
+
+  .shelf-plank--ledge {
+    z-index: 3;
+    height: 16px;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 224, 186, 0.22),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.55),
+      0 14px 26px -8px rgba(0, 0, 0, 0.9);
+  }
+
+  .shelf-fill-wall {
+    flex: 1 1 0;
+    min-width: 0;
+    contain: layout style paint;
+    height: calc(var(--shelf-h) + 8px);
+    padding-top: 8px;
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .shelf-fill-wall--left {
+    justify-content: flex-end;
+  }
+
+  .shelf-fill-wall--right {
+    justify-content: flex-start;
+  }
+
+  .shelf-fill-wall--full {
+    justify-content: center;
+  }
+
+  .filler-sleeve {
+    position: relative;
+    flex: 0 0 var(--f-w, 5px);
+    width: var(--f-w, 5px);
+    height: var(--f-h, 100%);
+    background:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 38%,
+        rgba(0, 0, 0, 0.48) 100%
+      ),
+      var(--f-bg, var(--surface));
+    border-radius: 1px 1px 0 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.48);
+    transform-origin: bottom center;
+    transform: rotate(var(--f-lean, 0deg));
+  }
+
+  .shelf-cubby--side .filler-sleeve {
+    opacity: 0.36;
+  }
+
+  .shelf-cubby--main .filler-sleeve {
+    opacity: 0.52;
+  }
+
+  /* Crinkled translucent polyethylene outer-sleeve lip on filler vinyls */
+  .filler-sleeve::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -0.5px;
+    right: -0.5px;
+    height: 6px;
+    border-top: 1px solid rgba(255, 250, 240, 0.3);
+    border-inline: 1px solid rgba(255, 250, 240, 0.1);
+    background: linear-gradient(
+      125deg,
+      rgba(255, 250, 240, 0.28) 0%,
+      rgba(255, 250, 240, 0.04) 55%,
+      rgba(255, 250, 240, 0.16) 100%
+    );
+    pointer-events: none;
+  }
+
+  .filler-sleeve::after {
+    content: "";
+    position: absolute;
+    top: 14%;
+    left: 1px;
+    right: 1px;
+    height: 7%;
+    background: rgba(251, 247, 238, 0.06);
+    pointer-events: none;
+  }
+
+  .record-wall__grid {
+    position: relative;
+    z-index: 4;
+    list-style: none;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 0 3px;
+    overflow: visible;
+  }
+
+  .record-wall__slot {
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--slot-w, 18px);
+    min-width: 0;
+    z-index: 4;
+    transition: transform 280ms var(--ease-mechanical);
+  }
+
+  .record-wall__slot[data-format="gatefold"] {
+    --slot-w: 20px;
+    --spine-w: 16px;
+  }
+
+  .record-wall__slot[data-format="lp"] {
+    --slot-w: 18px;
+    --spine-w: 13px;
+  }
+
+  .record-wall__slot[data-format="single"] {
+    --slot-w: 16px;
+    --spine-w: 11px;
+  }
+
+  .record-wall__slot:hover,
+  .record-wall__slot:focus-within {
+    z-index: 15;
+  }
+
+  .wall-record {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: 2px;
+  }
+
+  .wall-record__jacket {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: var(--shelf-h);
+    overflow: visible;
+  }
+
+  /* Razor-thin 2D sideways project LP spine facing straight out */
+  .shelf-spine {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    width: var(--spine-w, 13px);
+    height: 100%;
+    padding: 0.5rem 0;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    border-radius: 1px 1px 0 0;
+    color: var(--spine-ink);
+    background:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.04) 24%,
+        transparent 56%,
+        rgba(0, 0, 0, 0.38) 100%
+      ),
+      var(--spine-color, var(--surface));
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.46),
+      0 8px 16px -6px rgba(0, 0, 0, 0.78);
+    transition:
+      transform 300ms var(--ease-mechanical),
+      box-shadow 240ms ease-out;
+  }
+
+  .shelf-spine[data-format="single"] {
+    height: 86%;
+    padding: 0.45rem 1.5px;
+  }
+
+  .shelf-spine[data-format="single"] .shelf-spine__title {
+    font-size: 0.42rem;
+  }
+
+  /* Crinkled translucent polyethylene outer-sleeve lip on featured spines */
+  .shelf-spine::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -1px;
+    right: -1px;
+    height: 7px;
+    border-radius: 1px 1px 0 0;
+    border-top: 1px solid rgba(255, 250, 240, 0.42);
+    border-inline: 1px solid rgba(255, 250, 240, 0.16);
+    background: linear-gradient(
+      125deg,
+      rgba(255, 250, 240, 0.34) 0%,
+      rgba(255, 250, 240, 0.05) 55%,
+      rgba(255, 250, 240, 0.2) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Double-cardboard jacket center slit for gatefold pressings */
+  .shelf-spine[data-format="gatefold"]::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    background: rgba(10, 8, 6, 0.42);
+    pointer-events: none;
+  }
+
+  .shelf-spine[data-edition="special"] {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--sticker-gold) 70%, black),
+      0 8px 16px -6px rgba(0, 0, 0, 0.78);
+  }
+
+  .wall-record[data-on-platter="true"] .shelf-spine {
+    box-shadow:
+      inset 0 3px 0 var(--accent),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.46),
+      0 8px 16px -6px rgba(0, 0, 0, 0.78);
+  }
+
+  .shelf-spine__cat,
+  .shelf-spine__title,
+  .shelf-spine__dot {
+    position: relative;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .shelf-spine__cat {
+    font-family: var(--font-mono);
+    font-size: 0.42rem;
+    letter-spacing: 0.06em;
+    opacity: 0.92;
+  }
+
+  .shelf-spine__title {
+    font-family: var(--font-sans);
+    font-size: 0.54rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shelf-spine__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: rgba(251, 247, 238, 0.72);
+    flex-shrink: 0;
+  }
+
+  /* Pure 2D upward floating hover (pointer devices) / focus / index-synced physics */
+  .record-wall__slot:has(.wall-record[data-synced="true"]) {
+    z-index: 15;
+  }
+
+  .record-wall__slot:has(~ .record-wall__slot:focus-within),
+  .record-wall__slot:has(~ .record-wall__slot .wall-record[data-synced="true"]) {
+    transform: translateX(-3px);
+  }
+
+  .record-wall__slot:focus-within ~ .record-wall__slot,
+  .record-wall__slot:has(.wall-record[data-synced="true"]) ~ .record-wall__slot {
+    transform: translateX(3px);
+  }
+
+  .wall-record:focus-visible .shelf-spine,
+  .wall-record[data-synced="true"] .shelf-spine {
+    transform: translateY(-28px);
+    animation: shelf-float-2d 2.4s ease-in-out 300ms infinite;
+    box-shadow:
+      0 22px 28px -8px rgba(0, 0, 0, 0.94),
+      0 0 0 1px color-mix(in oklab, var(--record-color, var(--accent)) 68%, white 30%);
+  }
+
+  @media (hover: hover) {
+    .record-wall__slot:has(~ .record-wall__slot:hover) {
+      transform: translateX(-3px);
+    }
+
+    .record-wall__slot:hover ~ .record-wall__slot {
+      transform: translateX(3px);
+    }
+
+    .wall-record:hover .shelf-spine {
+      transform: translateY(-28px);
+      animation: shelf-float-2d 2.4s ease-in-out 300ms infinite;
+      box-shadow:
+        0 22px 28px -8px rgba(0, 0, 0, 0.94),
+        0 0 0 1px color-mix(in oklab, var(--record-color, var(--accent)) 68%, white 30%);
+    }
+  }
+
+  @media (hover: none) {
+    .wall-record:active .shelf-spine {
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-spine {
+      transition:
+        transform var(--duration-base) ease-out,
+        box-shadow 200ms ease-out;
+    }
+
+    .wall-record:focus-visible .shelf-spine,
+    .wall-record[data-synced="true"] .shelf-spine {
+      transform: translateY(-26px);
+      animation: shelf-float-gentle 3.8s ease-in-out var(--duration-base) infinite;
+      box-shadow:
+        0 18px 24px -8px rgba(0, 0, 0, 0.9),
+        0 0 0 2px var(--accent);
+    }
+
+    @media (hover: hover) {
+      .wall-record:hover .shelf-spine {
+        transform: translateY(-26px);
+        animation: shelf-float-gentle 3.8s ease-in-out var(--duration-base) infinite;
+      }
+    }
+  }
+
+  .wall-record__platter-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  /* Catalog strip directly beneath the level walnut shelf plank */
+  .shelf-index {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.5vw, 1.35rem);
+    padding: 1.25rem 0.75rem 0.85rem;
+  }
+
+  @media (max-width: 959px) and (min-width: 640px) {
+    .shelf-index {
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    }
+  }
+
+  .shelf-index__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    min-width: 0;
+    padding: 0.55rem 0.5rem 0.45rem;
+    border-top: 2px solid var(--record-color, var(--accent));
+    transition: background-color var(--duration-fast) ease-out;
+  }
+
+  .shelf-index__item:hover,
+  .shelf-index__item:focus-within,
+  .shelf-index__item[data-synced="true"] {
+    background-color: color-mix(in oklab, var(--surface-raised) 76%, transparent);
+  }
+
+  .shelf-index__item:hover .wall-record__open-link,
+  .shelf-index__item[data-synced="true"] .wall-record__open-link {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .shelf-index__platter {
+    display: none;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .shelf-index__item[data-on-platter="true"] .shelf-index__platter {
+    display: inline-flex;
+  }
+
+  .wall-record__cat {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .shelf-index__footer {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.65rem;
+  }
+
+  @media (min-width: 960px) {
+    .shelf-index__footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+
+    .shelf-index__platter {
+      order: -1;
+    }
+  }
+
+  .wall-record__open-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--control-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition:
+      color var(--duration-fast) ease-out,
+      text-decoration-color var(--duration-fast) ease-out;
+  }
+
+  .wall-record__open-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (max-width: 720px), (pointer: coarse) {
+    .wall-record__open-link {
+      min-block-size: var(--touch-min);
+    }
+  }
+
+  .wall-record__open-link:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .wall-record__name {
+    font-family: var(--font-serif);
+    font-size: var(--text-card);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .wall-record__role {
+    font-size: var(--text-ui);
+    line-height: 1.42;
+    letter-spacing: 0.005em;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  /* Horizontal-grain walnut cabinet base plinth & engraved brass catalog plaque */
+  .vinyl-rack__rail {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-inline: calc((0.75rem + var(--cabinet-wall)) * -1);
+    padding: 0.65rem 1.25rem;
+    border-radius: 1px 1px 6px 6px;
+    background: linear-gradient(
+      180deg,
+      var(--walnut-mid) 0%,
+      var(--walnut-grain) 38%,
+      var(--walnut-dark) 68%,
+      var(--walnut-deep) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 224, 186, 0.2),
+      0 14px 28px -12px rgba(0, 0, 0, 0.92);
+  }
+
+  .vinyl-rack__plaque {
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid color-mix(in oklab, var(--brass) 52%, var(--rule));
+    background-color: var(--plaque-bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Touchscreens (tablets & phones) get tap copy instead of hover copy & >= 24px slot hit area */
+  @media (max-width: 639px), (hover: none) and (pointer: coarse) {
+    .vinyl-rack__instruction {
+      display: none;
+    }
+
+    .vinyl-rack__mobile-hint {
+      display: block;
+    }
+  }
+
+  @media (max-width: 639px), (pointer: coarse) {
+    .record-wall__grid {
+      gap: 0;
+    }
+
+    .record-wall__slot::before {
+      content: "";
+      position: absolute;
+      inset: 6px 0 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1b1815 0 4px,
+        #0b0a09 4px 5px,
+        #25211d 5px 9px,
+        #0d0c0a 9px 10px,
+        #161412 10px 15px,
+        #0a0908 15px 16px
+      );
+      box-shadow: inset 0 1px 0 rgba(255, 244, 228, 0.08);
+    }
+
+    .wall-record {
+      z-index: 1;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .record-wall__slot[data-format="gatefold"],
+    .record-wall__slot[data-format="lp"],
+    .record-wall__slot[data-format="single"] {
+      --slot-w: 44px;
+    }
+  }
+
+  /* Mobile (< 640px): Compact Station Fold & Packed Walnut Cabinet Shelf */
+  @media (max-width: 639px) {
+    .section--station {
+      padding-top: 0.55rem;
+    }
+
+    .section--station .heading-hero {
+      font-size: clamp(1.9rem, 1.45rem + 2vw, 2.35rem);
+    }
+
+    .station-intro {
+      gap: 0.45rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .station-intro__copy {
+      gap: 0.25rem;
+    }
+
+    .station-lead {
+      font-size: var(--text-body-sm);
+      line-height: 1.44;
+    }
+
+    .station-deck-row {
+      margin-top: 0.55rem;
+      gap: 0.55rem;
+    }
+
+    .turntable-stage {
+      gap: 0.25rem;
+    }
+
+    .turntable-deck {
+      padding: 0.2rem 0.25rem;
+    }
+
+    .turntable-assembly {
+      width: min(40%, 8.75rem);
+    }
+
+    .turntable-step-group {
+      display: inline-flex;
+    }
+
+    .liner-panel {
+      gap: 0.3rem;
+    }
+
+    .liner-panel__highlights {
+      gap: 0.12rem;
+      margin-top: 0.08rem;
+      font-size: 0.85rem;
+      line-height: 1.38;
+    }
+
+    .liner-panel__tags {
+      order: 6;
+      gap: 0.28rem;
+      margin-top: 0.1rem;
+    }
+
+    .liner-panel__tags .tech-chip {
+      padding: 0.18rem 0.45rem;
+      font-size: 0.74rem;
+    }
+
+    .liner-panel__actions {
+      margin-top: 0.12rem;
+    }
+
+    .vinyl-rack__frame {
+      --cabinet-wall: 6px;
+      padding-inline: 0.5rem;
+    }
+
+    .shelf-plank--top,
+    .shelf-plank--ledge {
+      margin-inline: calc((0.5rem + var(--cabinet-wall)) * -1);
+    }
+
+    .vinyl-rack__rail {
+      margin-inline: calc((0.5rem + var(--cabinet-wall)) * -1);
+      padding-inline: 0.85rem;
+    }
+
+    .shelf-stand {
+      --shelf-h: 196px;
+    }
+
+    .shelf-cubby {
+      padding-top: 0;
+    }
+
+    .shelf-fill-wall {
+      min-width: 1rem;
+      height: calc(var(--shelf-h) + 2.35rem);
+      padding-top: 2.35rem;
+    }
+
+    .record-wall__grid {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      padding: 2.35rem 3px 0;
+      overflow-x: auto;
+      touch-action: pan-x pan-y;
+      scroll-padding-inline: 0.75rem;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule) transparent;
+    }
+
+    .record-wall__slot {
+      scroll-snap-align: start;
+    }
+
+    .record-wall__slot[data-format="gatefold"] {
+      --slot-w: 44px;
+      --spine-w: 16px;
+    }
+
+    .record-wall__slot[data-format="lp"] {
+      --slot-w: 44px;
+      --spine-w: 13px;
+    }
+
+    .record-wall__slot[data-format="single"] {
+      --slot-w: 44px;
+      --spine-w: 11px;
+    }
+
+    .shelf-index {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 0.95rem 0.45rem 1.1rem;
+    }
+  }
+}

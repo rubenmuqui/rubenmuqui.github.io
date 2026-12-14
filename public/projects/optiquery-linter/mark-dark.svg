@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="optiquery-linter dark mark">
+  <defs>
+    <linearGradient id="oq-lens-grad-dark" x1="24" y1="24" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2EE58B" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+
+  <!-- Optical Lens Interior & Ring -->
+  <circle cx="58" cy="58" r="34" fill="#0D2B1F" fill-opacity="0.45" stroke="url(#oq-lens-grad-dark)" stroke-width="7.5" />
+
+  <!-- 4 Optical Reticle Tick Marks -->
+  <path d="M 58 24 V 30 M 58 92 V 86 M 24 58 H 30 M 92 58 H 86" stroke="#2EE58B" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Diagonal Q-Tail / Lens Handle -->
+  <line x1="82.5" y1="82.5" x2="104" y2="104" stroke="#2EE58B" stroke-width="9.5" stroke-linecap="round" />
+
+  <!-- 3-Tier Database Cylinder Stack -->
+  <ellipse cx="58" cy="46" rx="15" ry="5" fill="#0B2530" fill-opacity="0.85" stroke="#22D3EE" stroke-width="3.2" />
+  <path d="M 43 46 V 69 M 73 46 V 69" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M 43 57.5 A 15 5 0 0 0 73 57.5" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M 43 69 A 15 5 0 0 0 73 69" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- Terminal Optical Scan Line -->
+  <line x1="38" y1="57.5" x2="78" y2="57.5" stroke="#2EE58B" stroke-width="2.5" stroke-linecap="round" opacity="0.95" />
+</svg>

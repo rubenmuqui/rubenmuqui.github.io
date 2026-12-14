@@ -1,0 +1,52 @@
+---
+import type { Dictionary, Locale } from "@/i18n/types";
+import { translateRoute } from "@/i18n/routes";
+
+interface Props {
+  locale: Locale;
+  dict: Dictionary;
+  currentPath: string;
+}
+
+const { locale, dict, currentPath } = Astro.props;
+const esHref = translateRoute(currentPath, "es");
+const enHref = translateRoute(currentPath, "en");
+---
+
+<div
+  class="lang-switch"
+  role="group"
+  aria-label={dict.a11y.languageSwitch}
+  data-lang-switch
+>
+  <a
+    href={esHref}
+    hreflang="es"
+    lang="es"
+    data-lang-target="es"
+    aria-current={locale === "es" ? "page" : undefined}
+  >
+    ES
+  </a>
+  <a
+    href={enHref}
+    hreflang="en"
+    lang="en"
+    data-lang-target="en"
+    aria-current={locale === "en" ? "page" : undefined}
+  >
+    EN
+  </a>
+</div>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-lang-target]");
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      const hash = window.location.hash;
+      if (hash && !link.hash) {
+        link.href = `${link.getAttribute("href") ?? ""}${hash}`;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,130 @@
+---
+import type { Dictionary, Locale } from "@/i18n/types";
+import { getProjectPath } from "@/i18n/routes";
+import type { ProjectRecord } from "@/lib/projects";
+import { getRecordMetrics } from "@/lib/record-metrics";
+import Record from "./Record.astro";
+
+interface Props {
+  project: ProjectRecord;
+  locale: Locale;
+  dict: Dictionary;
+}
+
+const { project, locale, dict } = Astro.props;
+const metrics = getRecordMetrics(project.data.format);
+const projectHref = getProjectPath(locale, project.slug);
+---
+
+<div
+  class="turntable-stage"
+  role="region"
+  aria-label={dict.a11y.turntableLabel}
+>
+  <div class="turntable-topline">
+    <span class="kicker">{dict.station.nowPlayingLabel}</span>
+    <span class="mono-cat turntable-speed" data-turntable-speed>
+      {metrics.rpm} RPM · QUARTZ
+    </span>
+  </div>
+
+  <div class="turntable-deck">
+    <span class="status-dot turntable-led" aria-hidden="true"></span>
+
+    <div class="turntable-assembly">
+      <div class="turntable-platter">
+        <div class="turntable-disc-wrap" data-turntable-disc-wrap>
+          <Record
+            variant="disc-only"
+            id="station-turntable-disc"
+            slug={project.slug}
+            name={project.data.name}
+            cat={project.data.cat}
+            year={project.data.year}
+            spine={project.data.spine}
+            format={project.data.format}
+            edition={project.data.edition}
+            spinning={true}
+          />
+          <a
+            href={projectHref}
+            class="turntable-disc-link"
+            data-station-disc-link
+            aria-label={`${dict.station.openRecord} ${project.data.name}`}
+          ></a>
+          <span class="turntable-disc-cue" aria-hidden="true" data-station-disc-cue>
+            {dict.station.openRecord} →
+          </span>
+        </div>
+      </div>
+
+      {/* S-curve metallic tonearm: sits ON TOP of the vinyl grooves when playing, parks on cradle when paused */}
+      <svg class="turntable-arm" viewBox="0 0 150 260" aria-hidden="true">
+        <defs>
+          <linearGradient id="station-metal-arm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--muted)" />
+            <stop offset="45%" stop-color="var(--ink)" />
+            <stop offset="100%" stop-color="var(--rule)" />
+          </linearGradient>
+        </defs>
+
+        <g class="tonearm-rest">
+          <line x1="106" y1="68" x2="106" y2="145" stroke="var(--rule)" stroke-width="2" />
+          <circle cx="106" cy="145" r="4" fill="var(--surface-raised)" stroke="var(--muted)" stroke-width="1.2" />
+          <path d="M 101 139 L 101 145 C 101 149, 111 149, 111 145 L 111 139" fill="none" stroke="var(--brass)" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+
+        <circle cx="106" cy="44" r="24" fill="var(--surface)" stroke="var(--rule)" stroke-width="1.8" />
+        <circle cx="106" cy="44" r="15" fill="var(--surface-raised)" stroke="var(--brass)" stroke-width="1.2" />
+
+        <g class="tonearm-pivot">
+          <rect x="94" y="4" width="24" height="17" rx="3" fill="var(--surface-raised)" stroke="var(--muted)" stroke-width="1.2" />
+          <circle cx="106" cy="44" r="6" fill="var(--brass)" />
+          <path
+            d="M 106 21 L 106 122 C 106 154, 113 172, 102 198"
+            fill="none"
+            stroke="url(#station-metal-arm)"
+            stroke-width="5.6"
+            stroke-linecap="round"
+          />
+          <g transform="translate(102 198) rotate(14)">
+            <rect x="-7.5" y="-2" width="15" height="27" rx="2.5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.3" />
+            <line x1="7.5" y1="8" x2="15" y2="13" stroke="var(--brass)" stroke-width="1.8" stroke-linecap="round" />
+            <rect class="tonearm-stylus" x="-4.5" y="21" width="9" height="6.5" rx="1.2" fill="var(--accent)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="turntable-controls">
+    <button
+      type="button"
+      class="btn btn--subtle"
+      data-spin-toggle="station-turntable-disc"
+      data-label-pause={dict.a11y.pauseSpin}
+      data-label-resume={dict.a11y.resumeSpin}
+    >
+      {dict.a11y.pauseSpin}
+    </button>
+
+    <div class="turntable-step-group">
+      <button
+        type="button"
+        class="btn btn--subtle turntable-step-btn"
+        data-platter-prev
+        aria-label={dict.a11y.prevPlatterRecord}
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="btn btn--subtle turntable-step-btn"
+        data-platter-next
+        aria-label={dict.a11y.nextPlatterRecord}
+      >
+        ›
+      </button>
+    </div>
+  </div>
+</div>

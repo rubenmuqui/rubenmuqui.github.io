@@ -1,0 +1,57 @@
+---
+cat: "RMQ-001"
+order: 1
+name: "BOOOST"
+year: 2026
+format: "gatefold"
+spine: "#8E2934"
+nowPlaying: true
+role:
+  es: "app móvil de entreno, nutrición e IA"
+  en: "mobile-first workout, nutrition & AI app"
+summary:
+  es: "App web mobile-first de entrenamientos y nutrición con coaching basado en reglas, escaneo de platos por foto y Health Connect."
+  en: "Phone-first workout and nutrition web app with rule-based coaching, meal photo scanning, and Android Health Connect sync."
+highlights:
+  - es: "1.324 ejercicios, RPE, temporizadores y nutrición"
+    en: "1,324-exercise catalog, live RPE timers & meal logs"
+  - es: "Coaching por reglas + IA OpenAI-compatible segura"
+    en: "Rule-gated coaching + OpenAI-compatible AI & vision"
+  - es: "FastAPI en capas, Supabase RLS y Docker en homelab"
+    en: "Layered FastAPI, Supabase RLS & hardened Docker"
+edition:
+  type: "standard"
+art: "booost"
+# Ready for visual identity & Side B demo assets under public/projects/booost/
+# brand:
+#   coverImage: "/projects/booost/cover.png"
+#   accent: "#E29B4B"
+# demoVideo:
+#   src: "/projects/booost/demo.mp4"
+#   poster: "/projects/booost/poster.jpg"
+tags: ["React 19", "TypeScript", "FastAPI", "Supabase", "Docker", "OpenAI API"]
+links:
+  repo: "https://github.com/Ballenarcas/12.05-booost"
+tech:
+  - k: { es: "Interfaz", en: "Frontend" }
+    v: "React 19 + TypeScript + Vite"
+  - k: { es: "Backend", en: "Backend" }
+    v: "FastAPI en capas + Supabase RLS"
+  - k: { es: "Motor IA", en: "AI Engine" }
+    v: "Reglas + API OpenAI-compatible y visión"
+  - k: { es: "Despliegue", en: "Deploy" }
+    v: "Docker read-only + Nginx + CI/CD"
+status: "en curso"
+---
+
+## Cara A
+
+La mayoría de apps de fitness separan el registro de entrenamientos de la nutrición diaria y delegan consejos sensibles a modelos de IA sin control, generando números inventados o recomendaciones poco seguras.
+
+BOOOST unifica en una app web pensada para móvil rutinas sobre un catálogo de 1.324 ejercicios (con series, peso, RPE, descanso y alertas de sobreentrenamiento), registro de comidas con Open Food Facts y escaneo de platos por foto, seguimiento de hidratación y medidas, comunidad y sincronización con Android Health Connect.
+
+## Cara B
+
+El backend en FastAPI sigue una arquitectura estricta por capas (`api → facades → services → db`) sobre Supabase PostgreSQL con políticas RLS endurecidas, cubierta por pruebas en `pytest` y tests de propiedades con Hypothesis.
+
+Las metas calóricas (Mifflin-St Jeor), consejos diarios y planes de entrenamiento se deciden mediante reglas deterministas con límites de seguridad estrictos (déficit máximo de 500 kcal/día y progresión máxima del 10 % semanal): cualquier proveedor OpenAI-compatible (Groq, OpenAI, Gemini u Ollama) solo personaliza la redacción bajo filtros de validación. Se despliega automáticamente con contenedores Docker read-only detrás de Nginx en servidor propio.

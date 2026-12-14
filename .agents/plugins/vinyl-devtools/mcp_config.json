@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx.cmd",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "playwright": {
+      "command": "npx.cmd",
+      "args": ["-y", "@playwright/mcp@latest", "--browser", "chrome"]
+    },
+    "astro-docs": {
+      "url": "https://mcp.docs.astro.build/mcp"
+    }
+  }
+}

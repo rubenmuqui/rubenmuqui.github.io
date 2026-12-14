@@ -1,0 +1,57 @@
+---
+cat: "RMQ-003"
+order: 3
+name: "Votify"
+year: 2025
+format: "lp"
+spine: "#1E4D3F"
+nowPlaying: false
+role:
+  es: "plataforma de votación y evaluación"
+  en: "voting & grading platform"
+summary:
+  es: "Aplicación web de evaluación y votaciones con arquitectura Strategy/Observer en Spring Boot y feedback con Gemini."
+  en: "Grading and voting web app built with Strategy/Observer patterns in Spring Boot and automated Gemini feedback."
+highlights:
+  - es: "Patrones Strategy y Observer en Spring Boot"
+    en: "Strategy & Observer patterns in Spring Boot"
+  - es: "Feedback automatizado con cliente Gemini API"
+    en: "Automated feedback via custom Gemini client"
+  - es: "Suite JUnit mock y despliegue en Docker"
+    en: "JUnit mock test suite & Dockerized build"
+edition:
+  type: "standard"
+art: "votify"
+# Ready for visual identity & Side B demo assets under public/projects/votify/
+# brand:
+#   coverImage: "/projects/votify/cover.png"
+#   accent: "#E29B4B"
+# demoVideo:
+#   src: "/projects/votify/demo.mp4"
+#   poster: "/projects/votify/poster.jpg"
+tags: ["Java", "Spring Boot", "Docker", "Maven", "Gemini API", "JUnit"]
+links:
+  repo: "https://github.com/Rikyola7w7/Votify_Microslop_-M11.05-"
+tech:
+  - k: { es: "Backend", en: "Backend" }
+    v: "Java + Spring Boot + Maven"
+  - k: { es: "Patrones", en: "Patterns" }
+    v: "Strategy (rankings) y Observer (eventos)"
+  - k: { es: "Feedback IA", en: "AI Feedback" }
+    v: "Cliente propio para Gemini API"
+  - k: { es: "Calidad", en: "Testing" }
+    v: "Suite JUnit con repositorios mock y Docker"
+status: "publicado"
+---
+
+## Cara A
+
+Evaluar proyectos en grupo con rúbricas cambiantes exige criterios de puntuación flexibles, control riguroso de los estados de cada sesión de votación y retroalimentación útil que no dependa solo de corrección manual.
+
+Votify organiza eventos, sesiones y proyectos evaluables en una plataforma colaborativa donde las reglas de ranking se adaptan a cada convocatoria y los participantes reciben comentarios automatizados sobre sus entregas.
+
+## Cara B
+
+Desarrollado en equipo con un backend Java en Spring Boot empaquetado con Maven y Docker. Se aplicó el patrón Strategy para intercambiar algoritmos de ranking dinámicamente y el patrón Observer para desacoplar los eventos del ciclo de vida de cada sesión.
+
+La integración con Gemini API se aisló tras un cliente propio con manejo explícito de errores, y la lógica de negocio, las transiciones de estado y los repositorios mock se verificaron mediante pruebas unitarias en JUnit.

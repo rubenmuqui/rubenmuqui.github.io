@@ -1,0 +1,128 @@
+---
+import type { Dictionary, Locale } from "@/i18n/types";
+import { getHomePath } from "@/i18n/routes";
+import LanguageSwitch from "./LanguageSwitch.astro";
+
+interface Props {
+  locale: Locale;
+  dict: Dictionary;
+  currentPath: string;
+}
+
+const { locale, dict, currentPath } = Astro.props;
+const homeHref = getHomePath(locale);
+const isProjectRoute =
+  currentPath.startsWith("/proyecto/") || currentPath.startsWith("/en/project/");
+---
+
+<header class="site-header">
+  <a href="#main-content" class="visually-hidden skip-link">
+    {dict.a11y.skipToContent}
+  </a>
+
+  <div class="container header-inner">
+    <a href={homeHref} class="brand-mark">
+      <span class="status-dot brand-dot" aria-hidden="true"></span>
+      <span class="brand-mark__full">Rubén Muñoz Quirós</span>
+      <span class="brand-mark__short" aria-hidden="true">RMQ</span>
+    </a>
+
+    <nav class="primary-nav" aria-label={dict.a11y.primaryNav}>
+      <ul>
+        <li>
+          <a
+            href={`${homeHref}#estante`}
+            data-nav-section="estante"
+            aria-current={isProjectRoute ? "true" : undefined}
+          >
+            {dict.nav.shelf}
+          </a>
+        </li>
+        <li>
+          <a href={`${homeHref}#notas`} data-nav-section="notas">
+            {dict.nav.notes}
+          </a>
+        </li>
+        <li>
+          <a href={`${homeHref}#discografia`} data-nav-section="discografia">
+            {dict.nav.discography}
+          </a>
+        </li>
+        <li>
+          <a href={`${homeHref}#contacto`} data-nav-section="contacto">
+            {dict.nav.contact}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <LanguageSwitch locale={locale} dict={dict} currentPath={currentPath} />
+    </div>
+  </div>
+</header>
+
+<script>
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]")
+  );
+  const sections = navLinks
+    .map((link) => {
+      const id = link.dataset.navSection;
+      return id ? document.getElementById(id) : null;
+    })
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (sections.length > 0 && "IntersectionObserver" in window) {
+    const lastSection = sections[sections.length - 1];
+    const setActive = (activeId: string) => {
+      navLinks.forEach((link) => {
+        if (link.dataset.navSection === activeId) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const atScrollBottom = () =>
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 4;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (atScrollBottom() && lastSection?.id) {
+          setActive(lastSection.id);
+          return;
+        }
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible?.target.id) {
+          setActive(visible.target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -65% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const id = link.dataset.navSection;
+        if (id && document.getElementById(id)) {
+          setActive(id);
+        }
+      });
+    });
+
+    const syncScrollBottom = () => {
+      if (atScrollBottom() && lastSection?.id) {
+        setActive(lastSection.id);
+      }
+    };
+
+    window.addEventListener("scroll", syncScrollBottom, { passive: true });
+    syncScrollBottom();
+  }
+</script>

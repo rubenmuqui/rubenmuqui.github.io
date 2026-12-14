@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"ul"> {
+  items: readonly string[];
+  variant?: "chips" | "inline";
+  class?: string;
+}
+
+const { items, variant = "chips", class: className, ...rest } = Astro.props;
+const isInline = variant === "inline";
+---
+
+<ul
+  class:list={[isInline ? "inline-tag-list" : "chip-list", className]}
+  role="list"
+  {...rest}
+>
+  {items.map((item) => (
+    <li class={isInline ? "inline-tag-list__item" : "tech-chip"}>{item}</li>
+  ))}
+</ul>

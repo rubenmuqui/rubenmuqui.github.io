@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Astro build output & generated types
+dist/
+.astro/
+
+# Testing artifacts
+playwright-report/
+test-results/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS & logs
+.DS_Store
+*.log
+
+# Local resume PDF (ignored from version control)
+Ruben_Munoz_Resume.pdf
+
+# Local agent hooks & config
+.impeccable/
+.github/hooks/

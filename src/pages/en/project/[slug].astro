@@ -1,0 +1,16 @@
+---
+import ProjectDeepLinkView from "@/components/ProjectDeepLinkView.astro";
+import { getLocalizedProjects } from "@/lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getLocalizedProjects("en");
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project, projects },
+  }));
+}
+
+const { project, projects } = Astro.props;
+---
+
+<ProjectDeepLinkView locale="en" project={project} projects={projects} />

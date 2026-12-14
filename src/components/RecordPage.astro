@@ -1,0 +1,425 @@
+---
+import type { Dictionary, Locale } from "@/i18n/types";
+import { getHomePath, getProjectPath } from "@/i18n/routes";
+import { parseInlineCode, type ProjectRecord } from "@/lib/projects";
+import { getRecordMetrics } from "@/lib/record-metrics";
+import CoverArt from "./CoverArt.astro";
+import Record from "./Record.astro";
+import ProjectLinks from "./ui/ProjectLinks.astro";
+import TagList from "./ui/TagList.astro";
+
+interface Props {
+  locale: Locale;
+  project: ProjectRecord;
+  prevProject: ProjectRecord;
+  nextProject: ProjectRecord;
+  dict: Dictionary;
+}
+
+const { locale, project, prevProject, nextProject, dict } = Astro.props;
+const homeHref = getHomePath(locale);
+const prevHref = getProjectPath(locale, prevProject.slug);
+const nextHref = getProjectPath(locale, nextProject.slug);
+const metrics = getRecordMetrics(project.data.format);
+const statusText = dict.station.statusLabels[project.data.status];
+const discId = `page-disc-${project.slug}`;
+const isSpecial = project.data.edition.type === "special";
+const hasInnerSleeve =
+  Boolean(project.data.demoVideo) || project.data.gallery.length > 0;
+const specialNotes =
+  project.data.edition.type === "special"
+    ? (project.data.edition.pressingNotes ?? [])
+    : [];
+---
+
+<article
+  class="record-page"
+  data-sleeve-panel={project.slug}
+  data-view="a"
+  style={`--record-color: ${project.data.spine};`}
+>
+  <div class="container">
+    {/* Top Toolbar: Back to Station + 3-View Switcher + Spin Pause */}
+    <nav class="surface-panel sleeve-toolbar" aria-label={dict.a11y.backToStation}>
+      <div class="sleeve-toolbar__left">
+        <a href={`${homeHref}#estante`} class="btn btn--ghost record-page__back">
+          ← {dict.record.backToStation}
+        </a>
+        <span class="mono-cat sleeve-toolbar__cat">
+          {project.data.cat} · {metrics.label} · {statusText}
+        </span>
+      </div>
+
+      <div class="sleeve-toolbar__actions">
+        <button
+          type="button"
+          class="btn btn--subtle"
+          data-panel-spin-toggle={discId}
+          data-label-pause={dict.a11y.pauseSpin}
+          data-label-resume={dict.a11y.resumeSpin}
+        >
+          {dict.a11y.pauseSpin}
+        </button>
+
+        <div class="view-switcher" role="group" aria-label={dict.a11y.viewSwitcherLabel}>
+          <button
+            type="button"
+            class="view-switcher__btn"
+            data-view-tab="a"
+            aria-pressed="true"
+          >
+            {dict.record.tabSideA}
+          </button>
+          <button
+            type="button"
+            class="view-switcher__btn"
+            data-view-tab="b"
+            aria-pressed="false"
+          >
+            {dict.record.tabSideB}
+          </button>
+          <button
+            type="button"
+            class="view-switcher__btn"
+            data-view-tab="label"
+            aria-pressed="false"
+          >
+            {dict.record.tabLabel}
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    {/* 3-View Sleeve Stage: Flippable Jacket (Side A / Side B) + Clickable Disc -> Galleta Zoom */}
+    <div class="sleeve-stage">
+      <div class="sleeve-jacket-wrap" data-jacket-wrap>
+        <div class="sleeve-extracted-disc">
+          <Record
+            variant="disc-only"
+            hideLabelText={true}
+            id={discId}
+            slug={project.slug}
+            name={project.data.name}
+            cat={project.data.cat}
+            year={project.data.year}
+            spine={project.data.spine}
+            format={project.data.format}
+            edition={project.data.edition}
+            spinning={true}
+          />
+          <button
+            type="button"
+            class="sleeve-disc-trigger"
+            data-zoom-disc
+            aria-label={dict.a11y.inspectDiscLabel}
+            title={dict.record.clickDiscHint}
+          >
+            <span class="disc-zoom-cue">{dict.record.tabLabel} →</span>
+          </button>
+        </div>
+
+        <div class="sleeve-flipper" data-flipper data-side="a">
+          {/* CARA A: Cover Art + Overview + Highlights */}
+          <section
+            class="surface-panel sleeve-face sleeve-face--a"
+            data-face="a"
+            aria-label={`${project.data.name} — ${dict.record.tabSideA}`}
+          >
+            <div class="sleeve-a-grid">
+              <div
+                class="sleeve-cover-frame"
+                style={`view-transition-name: sleeve-${project.slug};`}
+              >
+                <CoverArt
+                  art={project.data.art}
+                  title={project.data.name}
+                  cat={project.data.cat}
+                  spine={project.data.spine}
+                  year={project.data.year}
+                  locale={locale}
+                  brand={project.data.brand}
+                />
+                {isSpecial && project.data.edition.type === "special" && (
+                  <>
+                    <span class="record-obi" aria-hidden="true">
+                      {project.data.edition.obi[locale]}
+                    </span>
+                    <span class="record-sticker--special">
+                      {dict.station.specialEditionBadge}
+                    </span>
+                  </>
+                )}
+              </div>
+
+              <div class="sleeve-side-body">
+                <h1 class="sleeve-title">
+                  {project.data.name}
+                </h1>
+                <p class="sleeve-role">{project.data.role[locale]}</p>
+
+                <ul class="record-highlights__list" role="list">
+                  {project.data.highlights.map((item) => (
+                    <li>{item[locale]}</li>
+                  ))}
+                </ul>
+
+                <div class="sleeve-paragraphs">
+                  {project.sideA.map((paragraph) => (
+                    <p class="prose">
+                      {parseInlineCode(paragraph).map((seg) =>
+                        seg.code ? (
+                          <code class="inline-code">{seg.value}</code>
+                        ) : (
+                          seg.value
+                        )
+                      )}
+                    </p>
+                  ))}
+                </div>
+
+                <TagList items={project.data.tags} />
+
+                <div class="sleeve-a-footer">
+                  <ProjectLinks
+                    links={project.data.links}
+                    labels={{
+                      repo: dict.record.repoLink,
+                      demo: dict.record.demoLink,
+                      noPublicLinks: dict.record.noPublicLinks,
+                    }}
+                  />
+
+                  <button
+                    type="button"
+                    class="btn btn--subtle"
+                    data-view-tab="b"
+                  >
+                    {dict.record.flipToSideB}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* CARA B: Architecture Notes + Technical Credits + Optional Inner Sleeve */}
+          <section
+            class="surface-panel sleeve-face sleeve-face--b"
+            data-face="b"
+            aria-label={`${project.data.name} — ${dict.record.tabSideB}`}
+          >
+            <div class="sleeve-b-inner">
+              <div class="sleeve-b-header">
+                <h2 class="sleeve-title sleeve-title--b">{project.data.name}</h2>
+              </div>
+
+              {hasInnerSleeve && (
+                <div class="sleeve-demo-stage">
+                  {project.data.demoVideo && (
+                    <figure class="record-video-frame">
+                      <video
+                        class="record-video"
+                        controls
+                        muted
+                        preload="none"
+                        playsinline
+                        width="1280"
+                        height="720"
+                        poster={project.data.demoVideo.poster}
+                        aria-label={`${project.data.name} — ${dict.record.demoVideoLabel}`}
+                      >
+                        {project.data.demoVideo.webm && (
+                          <source src={project.data.demoVideo.webm} type="video/webm" />
+                        )}
+                        <source src={project.data.demoVideo.src} type="video/mp4" />
+                        {project.data.demoVideo.captions && (
+                          <track
+                            kind="captions"
+                            src={project.data.demoVideo.captions[locale]}
+                            srclang={locale}
+                            label={locale === "en" ? "English" : "Español"}
+                          />
+                        )}
+                      </video>
+                      <p class="record-video-error" data-video-error hidden role="alert">
+                        {dict.record.demoVideoFallback}
+                      </p>
+                      {project.data.demoVideo.caption && (
+                        <figcaption class="record-video-caption">
+                          {project.data.demoVideo.caption[locale]}
+                        </figcaption>
+                      )}
+                    </figure>
+                  )}
+
+                  {project.data.gallery.length > 0 && (
+                    <div class="record-gallery">
+                      {project.data.gallery.map((item) => (
+                        <figure class="record-gallery__item">
+                          <img
+                            src={item.src}
+                            width={item.width}
+                            height={item.height}
+                            alt={item.alt[locale]}
+                            loading="lazy"
+                            fetchpriority="low"
+                            decoding="async"
+                          />
+                          {item.caption ? (
+                            <figcaption class="record-video-caption record-gallery__caption">
+                              <span>{item.caption[locale]}</span>
+                              <a
+                                href={item.src}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="record-gallery__zoom-link"
+                              >
+                                {dict.record.openFullDiagram} ↗
+                              </a>
+                            </figcaption>
+                          ) : (
+                            <figcaption class="record-video-caption record-gallery__caption">
+                              <a
+                                href={item.src}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="record-gallery__zoom-link"
+                              >
+                                {dict.record.openFullDiagram} ↗
+                              </a>
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div class:list={["sleeve-b-notes", !hasInnerSleeve && "sleeve-b-notes--lead"]}>
+                <h3 class="kicker">{dict.record.demoNotesHeading}</h3>
+                <div class="sleeve-b-prose">
+                  {project.sideB.map((paragraph) => (
+                    <p class="prose">
+                      {parseInlineCode(paragraph).map((seg) =>
+                        seg.code ? (
+                          <code class="inline-code">{seg.value}</code>
+                        ) : (
+                          seg.value
+                        )
+                      )}
+                    </p>
+                  ))}
+                </div>
+
+                {specialNotes.length > 0 && (
+                  <div class="record-gatefold">
+                    <h3 class="kicker">{dict.record.pressingNotesHeading}</h3>
+                    <dl class="spec-list record-gatefold__list">
+                      {specialNotes.map((note) => (
+                        <div class="spec-list__row">
+                          <dt>{note.k[locale]}</dt>
+                          <dd>{note.v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+              </div>
+
+              <div class="sleeve-b-footer">
+                <ProjectLinks
+                  links={project.data.links}
+                  labels={{
+                    repo: dict.record.repoLink,
+                    demo: dict.record.demoLink,
+                    noPublicLinks: dict.record.noPublicLinks,
+                  }}
+                />
+
+                <button
+                  type="button"
+                  class="btn btn--subtle"
+                  data-view-tab="a"
+                >
+                  {dict.record.flipToSideA}
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* VIEW 3: MACRO GALLETA ZOOM (Center Label = Technical Specs) */}
+      <section
+        class="label-zoom-stage"
+        data-label-zoom
+        aria-label={`${project.data.name} — ${dict.record.tabLabel}`}
+      >
+        <div
+          class="label-zoom-vinyl"
+          style={`--galleta-bg: ${project.data.spine};`}
+        >
+          <div class="label-zoom-galleta">
+            <header class="zoom-galleta__top">
+              <span class="zoom-galleta__catalog">
+                {project.data.cat} · {metrics.rpm} RPM · {project.data.year}
+              </span>
+              <h2 class="zoom-galleta__title">{project.data.name}</h2>
+            </header>
+
+            <ol class="zoom-tracklist" aria-label={dict.record.specsHeading}>
+              {project.data.tech.map((row, idx) => (
+                <li class="zoom-tracklist__row">
+                  <span class="zoom-tracklist__num">
+                    {String(idx + 1).padStart(2, "0")}.
+                  </span>
+                  <span class="zoom-tracklist__key">{row.k[locale]}</span>
+                  <span class="zoom-tracklist__val">{row.v}</span>
+                </li>
+              ))}
+            </ol>
+
+            <div class="zoom-galleta__spindle-bar" aria-hidden="true">
+              <span class="zoom-galleta__rule"></span>
+              <span class="zoom-galleta__spindle"></span>
+              <span class="zoom-galleta__rule"></span>
+            </div>
+
+            <div class="zoom-galleta__lower">
+              <p class="zoom-galleta__summary">{project.data.summary[locale]}</p>
+
+              <ProjectLinks
+                appearance="pills"
+                links={project.data.links}
+                labels={{
+                  repo: dict.record.repoLink,
+                  demo: dict.record.demoLink,
+                }}
+              >
+                <button type="button" class="zoom-link" data-view-tab="a">
+                  ← {dict.record.backToSleeve}
+                </button>
+              </ProjectLinks>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="record-pager" aria-label={dict.a11y.recordPagerLabel}>
+      <a href={prevHref} class="surface-panel record-pager__link" data-pager="prev">
+        <span class="mono-cat record-pager__dir">← {dict.record.prevRecord}</span>
+        <span class="record-pager__name">{prevProject.data.name}</span>
+      </a>
+      <a href={nextHref} class="surface-panel record-pager__link record-pager__link--next" data-pager="next">
+        <span class="mono-cat record-pager__dir">{dict.record.nextRecord} →</span>
+        <span class="record-pager__name">{nextProject.data.name}</span>
+      </a>
+    </nav>
+  </div>
+</article>
+
+<script>
+  import { initSleeveViewer } from "@/lib/sleeve-view-controller";
+  initSleeveViewer();
+</script>

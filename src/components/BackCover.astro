@@ -1,0 +1,187 @@
+---
+import type { Dictionary } from "@/i18n/types";
+import { GITHUB_URL, LINKEDIN_URL, SITE_EMAIL } from "@/i18n/routes";
+import ExternalLink from "./ui/ExternalLink.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section id="contacto" class="section">
+  <div class="container">
+    <div class="backcover-jacket">
+      <div class="backcover-jacket__top">
+        <h2 class="heading-section">
+          {dict.backCover.heading}
+        </h2>
+      </div>
+
+      <div class="backcover-grid">
+        <div class="backcover-copy">
+          <p class="prose prose--body">
+            {dict.backCover.introBody}
+          </p>
+
+          <ul class="social-links" role="list">
+            <li>
+              <ExternalLink href={GITHUB_URL} variant="ghost">
+                GitHub
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={LINKEDIN_URL} variant="ghost">
+                LinkedIn
+              </ExternalLink>
+            </li>
+          </ul>
+        </div>
+
+        <div class="surface-panel contact-card">
+          <div>
+            <p class="kicker kicker--compact">
+              {dict.backCover.emailLabel}
+            </p>
+            <p class="contact-email-value">
+              {SITE_EMAIL}
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-copy-email={SITE_EMAIL}
+              data-label-default={dict.backCover.copyEmail}
+              data-label-copied={dict.backCover.copiedEmail}
+              data-announce-ok={dict.a11y.copiedAnnouncement}
+              data-announce-err={dict.a11y.copyFailedAnnouncement}
+            >
+              {dict.backCover.copyEmail}
+            </button>
+
+            <a href={`mailto:${SITE_EMAIL}`} class="btn btn--ghost">
+              {dict.backCover.sendEmail}
+            </a>
+          </div>
+          <p class="contact-copy-status" data-copy-status hidden></p>
+        </div>
+      </div>
+
+      <!-- Vinyl Back-Cover Pressing Credits Matrix & Vector Catalog Barcode -->
+      <div class="backcover-matrix" aria-hidden="true">
+        <p class="backcover-matrix__credits">{dict.backCover.pressingCredits}</p>
+        <div class="backcover-barcode">
+          <svg
+            viewBox="0 0 124 34"
+            width="124"
+            height="34"
+            class="backcover-barcode__svg"
+          >
+            <g fill="currentColor">
+              <rect x="2" y="2" width="2" height="24" />
+              <rect x="6" y="2" width="1" height="24" />
+              <rect x="9" y="2" width="3" height="24" />
+              <rect x="15" y="2" width="1" height="24" />
+              <rect x="18" y="2" width="2" height="24" />
+              <rect x="22" y="2" width="4" height="24" />
+              <rect x="28" y="2" width="1" height="24" />
+              <rect x="31" y="2" width="2" height="24" />
+              <rect x="36" y="2" width="3" height="24" />
+              <rect x="41" y="2" width="1" height="24" />
+              <rect x="45" y="2" width="2" height="24" />
+              <rect x="49" y="2" width="1" height="24" />
+              <rect x="52" y="2" width="4" height="24" />
+              <rect x="59" y="2" width="2" height="24" />
+              <rect x="63" y="2" width="1" height="24" />
+              <rect x="66" y="2" width="3" height="24" />
+              <rect x="72" y="2" width="1" height="24" />
+              <rect x="75" y="2" width="2" height="24" />
+              <rect x="79" y="2" width="4" height="24" />
+              <rect x="85" y="2" width="1" height="24" />
+              <rect x="89" y="2" width="2" height="24" />
+              <rect x="93" y="2" width="3" height="24" />
+              <rect x="98" y="2" width="1" height="24" />
+              <rect x="102" y="2" width="2" height="24" />
+              <rect x="106" y="2" width="3" height="24" />
+              <rect x="111" y="2" width="1" height="24" />
+              <rect x="115" y="2" width="2" height="24" />
+              <rect x="119" y="2" width="3" height="24" />
+            </g>
+            <text
+              x="62"
+              y="33"
+              text-anchor="middle"
+              fill="currentColor"
+              font-family="JetBrains Mono, JetBrains Mono Fallback, monospace"
+              font-size="6.4"
+              letter-spacing="1.4"
+            >
+              RMQ-2026-VLC
+            </text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<SiteFooter dict={dict} />
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const statusEl = document.querySelector<HTMLElement>("[data-copy-status]");
+  const liveRegion = document.getElementById("polite-announcer");
+
+  if (copyBtn) {
+    let resetTimer: number | undefined;
+    let announceTimer: number | undefined;
+
+    const announce = (msg: string) => {
+      if (!liveRegion || !msg) return;
+      if (announceTimer !== undefined) {
+        window.clearTimeout(announceTimer);
+      }
+      liveRegion.textContent = "";
+      announceTimer = window.setTimeout(() => {
+        liveRegion.textContent = msg;
+      }, 50);
+    };
+
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.copyEmail ?? "";
+      if (resetTimer !== undefined) {
+        window.clearTimeout(resetTimer);
+      }
+
+      try {
+        if (!navigator.clipboard?.writeText) {
+          throw new Error("Clipboard API unavailable");
+        }
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = copyBtn.dataset.labelCopied ?? "Copied";
+        if (statusEl) {
+          statusEl.hidden = true;
+          statusEl.textContent = "";
+          delete statusEl.dataset.state;
+        }
+        announce(copyBtn.dataset.announceOk ?? "");
+        resetTimer = window.setTimeout(() => {
+          copyBtn.textContent = copyBtn.dataset.labelDefault ?? "Copy email";
+        }, 2200);
+      } catch {
+        const errMsg = copyBtn.dataset.announceErr ?? "";
+        copyBtn.textContent = copyBtn.dataset.labelDefault ?? "Copy email";
+        if (statusEl && errMsg) {
+          statusEl.hidden = false;
+          statusEl.dataset.state = "error";
+          statusEl.textContent = errMsg;
+        }
+        announce(errMsg);
+      }
+    });
+  }
+</script>
