@@ -356,6 +356,21 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
     expect(platterBox!.x).toBeGreaterThanOrEqual(0);
     expect(platterBox!.x + platterBox!.width).toBeLessThanOrEqual(375);
 
+    const discGeo = await page.locator("#station-turntable-disc").evaluate((el) => ({
+      w: el.getBoundingClientRect().width,
+      h: el.getBoundingClientRect().height,
+    }));
+    expect(Math.abs(discGeo.w - discGeo.h)).toBeLessThanOrEqual(1);
+
+    const galletaGeo = await page
+      .locator("#station-turntable-disc .vinyl-galleta")
+      .evaluate((el) => ({
+        w: (el as HTMLElement).offsetWidth,
+        h: (el as HTMLElement).offsetHeight,
+      }));
+    expect(galletaGeo.w).toBeGreaterThan(20);
+    expect(Math.abs(galletaGeo.w - galletaGeo.h)).toBeLessThanOrEqual(1);
+
     const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(docWidth).toBeLessThanOrEqual(375);
 

@@ -1103,7 +1103,13 @@
     }
 
     .turntable-assembly {
-      width: min(40%, 8.75rem);
+      width: min(48%, 10.5rem);
+    }
+
+    .turntable-deck .vinyl-galleta__side,
+    .turntable-deck .vinyl-galleta__cat,
+    .turntable-deck .vinyl-galleta__year {
+      display: none;
     }
 
     .turntable-step-group {
