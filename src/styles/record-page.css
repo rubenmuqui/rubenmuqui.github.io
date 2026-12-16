@@ -585,39 +585,129 @@
 
   .label-zoom-vinyl {
     position: relative;
-    width: min(92vw, clamp(33rem, calc(100dvh - 11.75rem), 41rem));
+    width: min(94cqi, 52rem);
     aspect-ratio: 1;
     border-radius: var(--radius-pill);
+    overflow: hidden;
+    contain: layout style;
     display: grid;
     place-items: center;
     transform: scale(0.72);
     transition: transform 320ms var(--ease-mechanical) 80ms;
     background:
-      conic-gradient(
-        from 26deg at 50% 50%,
-        rgba(255, 242, 222, 0) 0deg,
-        rgba(255, 242, 222, 0.05) 10deg,
-        rgba(255, 242, 222, 0.22) 22deg,
-        rgba(255, 242, 222, 0.04) 36deg,
-        rgba(255, 242, 222, 0) 52deg,
-        rgba(255, 242, 222, 0) 180deg,
-        rgba(255, 242, 222, 0.04) 190deg,
-        rgba(255, 242, 222, 0.16) 203deg,
-        rgba(255, 242, 222, 0.03) 218deg,
-        rgba(255, 242, 222, 0) 236deg,
-        rgba(255, 242, 222, 0) 360deg
-      ),
       repeating-radial-gradient(
         circle at center,
-        rgba(255, 246, 232, 0.075) 0 0.9px,
-        rgba(8, 7, 6, 0.96) 0.9px 2.1px,
+        rgba(255, 246, 232, 0.065) 0 0.85px,
+        rgba(8, 7, 6, 0.96) 0.85px 2.1px,
         rgba(24, 21, 19, 0.95) 2.1px 3.1px
       ),
       radial-gradient(circle at center, var(--surface) 0%, var(--vinyl) 100%);
     box-shadow:
       0 26px 56px rgba(0, 0, 0, 0.9),
-      inset 0 0 0 1.5px rgba(255, 242, 224, 0.16),
-      inset 0 0 28px rgba(0, 0, 0, 0.85);
+      inset 0 0 0 2px rgba(255, 242, 224, 0.16),
+      inset 0 0 0 5px rgba(8, 7, 6, 0.9),
+      inset 0 0 36px rgba(0, 0, 0, 0.88);
+  }
+
+  .label-zoom-vinyl[data-edition="special"][data-vinyl-finish="solid"] {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.07) 0 0.85px,
+        rgba(0, 0, 0, 0.24) 0.85px 2.2px
+      ),
+      radial-gradient(
+        circle at center,
+        var(--vinyl-c1) 0%,
+        color-mix(in oklab, var(--vinyl-c1) 72%, black) 100%
+      );
+  }
+
+  .label-zoom-vinyl[data-edition="special"][data-vinyl-finish="translucent"] {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.1) 0 0.85px,
+        rgba(0, 0, 0, 0.18) 0.85px 2.2px
+      ),
+      radial-gradient(
+        circle at center,
+        color-mix(in oklab, var(--vinyl-c1) 82%, white 18%) 0%,
+        color-mix(in oklab, var(--vinyl-c2) 78%, transparent) 100%
+      );
+  }
+
+  .label-zoom-vinyl[data-edition="special"][data-vinyl-finish="marbled"],
+  .label-zoom-vinyl[data-edition="special"][data-vinyl-finish="splatter"] {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.08) 0 0.85px,
+        rgba(0, 0, 0, 0.26) 0.85px 2.3px
+      ),
+      conic-gradient(
+        from 20deg,
+        var(--vinyl-c1),
+        var(--vinyl-c2),
+        var(--vinyl-c3),
+        var(--vinyl-c1)
+      );
+  }
+
+  .label-zoom-vinyl__tracks,
+  .label-zoom-vinyl__runout,
+  .label-zoom-vinyl__sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .label-zoom-vinyl__tracks {
+    background: radial-gradient(
+      circle at center,
+      transparent 0% 66%,
+      rgba(255, 246, 232, 0.13) 66.3%,
+      rgba(0, 0, 0, 0.78) 66.9%,
+      transparent 67.5% 77.5%,
+      rgba(255, 246, 232, 0.14) 77.8%,
+      rgba(0, 0, 0, 0.78) 78.4%,
+      transparent 79% 88.5%,
+      rgba(255, 246, 232, 0.15) 88.8%,
+      rgba(0, 0, 0, 0.78) 89.4%,
+      transparent 90% 97.2%,
+      rgba(255, 246, 232, 0.18) 97.6%,
+      transparent 98.4%
+    );
+  }
+
+  .label-zoom-vinyl__runout {
+    background: radial-gradient(
+      circle at center,
+      transparent 0% 57%,
+      rgba(8, 7, 6, 0.78) 57.5% 63%,
+      rgba(255, 240, 220, 0.15) 63.3%,
+      rgba(0, 0, 0, 0.72) 63.7%,
+      transparent 64.4%
+    );
+  }
+
+  .label-zoom-vinyl__sheen {
+    background: conic-gradient(
+      from 26deg at 50% 50%,
+      rgba(255, 242, 222, 0) 0deg,
+      rgba(255, 242, 222, 0.05) 10deg,
+      rgba(255, 242, 222, 0.22) 22deg,
+      rgba(255, 242, 222, 0.04) 36deg,
+      rgba(255, 242, 222, 0) 52deg,
+      rgba(255, 242, 222, 0) 180deg,
+      rgba(255, 242, 222, 0.04) 190deg,
+      rgba(255, 242, 222, 0.16) 203deg,
+      rgba(255, 242, 222, 0.03) 218deg,
+      rgba(255, 242, 222, 0) 236deg,
+      rgba(255, 242, 222, 0) 360deg
+    );
   }
 
   [data-view="label"] .label-zoom-vinyl {
@@ -648,7 +738,8 @@
 
   .label-zoom-galleta {
     position: relative;
-    width: 88%;
+    z-index: 2;
+    width: clamp(min(80%, 29rem), 58%, 31rem);
     aspect-ratio: 1;
     border-radius: var(--radius-pill);
     overflow: hidden;
@@ -661,7 +752,9 @@
     );
     color: var(--spine-ink);
     border: 2px solid rgba(0, 0, 0, 0.55);
-    box-shadow: inset 0 0 0 1px rgba(255, 247, 238, 0.25);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 247, 238, 0.25),
+      0 0 0 3px rgba(0, 0, 0, 0.55);
   }
 
   .zoom-galleta__top {
@@ -681,7 +774,7 @@
   .zoom-galleta__catalog {
     display: block;
     font-family: var(--font-mono);
-    font-size: clamp(0.66rem, 0.56rem + 0.24vw, 0.82rem);
+    font-size: clamp(0.64rem, 0.56rem + 0.14vw, 0.76rem);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.08em;
   }
@@ -689,7 +782,7 @@
   .zoom-galleta__title {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(1.35rem, 1.1rem + 0.85vw, 2.05rem);
+    font-size: clamp(1.3rem, 1.08rem + 0.5vw, 1.75rem);
     line-height: 1.06;
     text-wrap: balance;
   }
@@ -711,8 +804,8 @@
     display: grid;
     grid-template-columns: 1.35rem minmax(4.2rem, 5.4rem) 1fr;
     gap: 0.24rem;
-    font-size: clamp(0.75rem, min(0.62rem + 0.2vw, 1.65dvh), 0.9rem);
-    line-height: 1.15;
+    font-size: clamp(0.72rem, 0.66rem + 0.1vw, 0.82rem);
+    line-height: 1.16;
     border-bottom: 1px dotted rgba(251, 247, 238, 0.22);
     padding-bottom: 0.06rem;
   }
@@ -769,8 +862,8 @@
   }
 
   .zoom-galleta__summary {
-    font-size: clamp(0.9rem, 0.78rem + 0.3vw, 1.08rem);
-    line-height: 1.44;
+    font-size: clamp(0.84rem, 0.78rem + 0.12vw, 0.94rem);
+    line-height: 1.4;
     max-width: 34ch;
     text-wrap: pretty;
   }
@@ -792,7 +885,7 @@
     background-color: rgba(15, 14, 13, 0.32);
     color: var(--spine-ink);
     font-family: var(--font-mono);
-    font-size: clamp(0.74rem, 0.64rem + 0.2vw, 0.88rem);
+    font-size: clamp(0.72rem, 0.66rem + 0.1vw, 0.82rem);
     transition:
       background-color var(--duration-fast) ease-out,
       border-color var(--duration-fast) ease-out,
@@ -839,7 +932,13 @@
     .label-zoom-vinyl {
       width: 100%;
       aspect-ratio: auto;
-      padding: 0.75rem;
+      padding: 1.4rem 1.05rem;
+      border-radius: calc(var(--radius-lg) + 0.5rem);
+    }
+
+    .label-zoom-vinyl__tracks,
+    .label-zoom-vinyl__runout,
+    .label-zoom-vinyl__sheen {
       border-radius: calc(var(--radius-lg) + 0.5rem);
     }
 

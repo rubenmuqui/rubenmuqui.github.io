@@ -477,6 +477,9 @@
   .vinyl-rack__rail,
   .vinyl-disc__spin-grooves,
   .vinyl-disc::after,
+  .label-zoom-vinyl__tracks,
+  .label-zoom-vinyl__runout,
+  .label-zoom-vinyl__sheen,
   .record-gallery__zoom-link,
   .site-footer a {
     display: none !important;

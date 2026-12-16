@@ -69,6 +69,7 @@ export function initListeningStation(): void {
   );
   const liveRegion = document.getElementById("polite-announcer");
   let announceTimer: number | undefined;
+  let hoverFrameId: number | undefined;
 
   const setSpinState = (spinning: boolean) => {
     disc.dataset.spinning = spinning ? "true" : "false";
@@ -107,25 +108,48 @@ export function initListeningStation(): void {
     if (!item) return;
 
     root.dataset.stationSlug = item.slug;
-    disc.dataset.rpm = item.format === "single" ? "45" : "33";
-    disc.style.setProperty("--galleta-bg", item.spine);
+    const nextRpm = item.format === "single" ? "45" : "33";
+    if (disc.dataset.rpm !== nextRpm) {
+      disc.dataset.rpm = nextRpm;
+    }
     discGalleta?.style.setProperty("--galleta-bg", item.spine);
 
     if (item.edition?.type === "special" && item.edition.colors?.length) {
       const c1 = item.edition.colors[0];
       const c2 = item.edition.colors[1] ?? c1;
       const c3 = item.edition.colors[2] ?? c2;
-      disc.dataset.edition = "special";
-      disc.dataset.vinylFinish = item.edition.vinyl ?? "solid";
-      disc.style.setProperty("--vinyl-c1", c1);
-      disc.style.setProperty("--vinyl-c2", c2);
-      disc.style.setProperty("--vinyl-c3", c3);
+      const nextFinish = item.edition.vinyl ?? "solid";
+      if (disc.dataset.edition !== "special") {
+        disc.dataset.edition = "special";
+      }
+      if (disc.dataset.vinylFinish !== nextFinish) {
+        disc.dataset.vinylFinish = nextFinish;
+      }
+      if (disc.style.getPropertyValue("--vinyl-c1") !== c1) {
+        disc.style.setProperty("--vinyl-c1", c1);
+      }
+      if (disc.style.getPropertyValue("--vinyl-c2") !== c2) {
+        disc.style.setProperty("--vinyl-c2", c2);
+      }
+      if (disc.style.getPropertyValue("--vinyl-c3") !== c3) {
+        disc.style.setProperty("--vinyl-c3", c3);
+      }
     } else {
-      disc.dataset.edition = "standard";
-      disc.dataset.vinylFinish = "classic";
-      disc.style.removeProperty("--vinyl-c1");
-      disc.style.removeProperty("--vinyl-c2");
-      disc.style.removeProperty("--vinyl-c3");
+      if (disc.dataset.edition !== "standard") {
+        disc.dataset.edition = "standard";
+      }
+      if (disc.dataset.vinylFinish !== "classic") {
+        disc.dataset.vinylFinish = "classic";
+      }
+      if (disc.style.getPropertyValue("--vinyl-c1")) {
+        disc.style.removeProperty("--vinyl-c1");
+      }
+      if (disc.style.getPropertyValue("--vinyl-c2")) {
+        disc.style.removeProperty("--vinyl-c2");
+      }
+      if (disc.style.getPropertyValue("--vinyl-c3")) {
+        disc.style.removeProperty("--vinyl-c3");
+      }
     }
 
     if (discCat) discCat.textContent = item.cat;
@@ -211,13 +235,23 @@ export function initListeningStation(): void {
   prevPlatterBtn?.addEventListener("click", () => stepPlatter(-1));
   nextPlatterBtn?.addEventListener("click", () => stepPlatter(1));
 
+  const scheduleHoverPlatterLoad = (slug: string) => {
+    if (hoverFrameId !== undefined) {
+      window.cancelAnimationFrame(hoverFrameId);
+    }
+    hoverFrameId = window.requestAnimationFrame(() => {
+      hoverFrameId = undefined;
+      loadRecordOnPlatter(slug);
+    });
+  };
+
   wallRecords.forEach((record, idx) => {
     const slug = record.dataset.slug;
     if (slug) {
       record.addEventListener("pointerenter", (event) => {
         if (event.pointerType !== "mouse") return;
         setSyncedSlug(slug);
-        loadRecordOnPlatter(slug);
+        scheduleHoverPlatterLoad(slug);
       });
       record.addEventListener("pointerleave", () => {
         setSyncedSlug(null);
@@ -254,7 +288,7 @@ export function initListeningStation(): void {
     entry.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "mouse") return;
       setSyncedSlug(slug);
-      loadRecordOnPlatter(slug);
+      scheduleHoverPlatterLoad(slug);
     });
     entry.addEventListener("pointerleave", () => {
       setSyncedSlug(null);

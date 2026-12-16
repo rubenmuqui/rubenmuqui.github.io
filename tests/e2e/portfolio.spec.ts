@@ -56,6 +56,37 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
 
     await toggle.click();
     await expect(station).toHaveAttribute("data-station-state", "playing");
+
+    // Stepping through all 5 records via platter-next keeps turntable, button, rack, and index vertically stable
+    await page.setViewportSize({ width: 1280, height: 720 });
+    const samples: Array<{
+      turntableY: number;
+      nextY: number;
+      rackY: number;
+      indexH: number;
+    }> = [];
+    for (let i = 0; i < 5; i++) {
+      const turntableBox = await page.locator(".turntable-stage").boundingBox();
+      const nextBox = await page.locator("[data-platter-next]").boundingBox();
+      const rackBox = await page.locator(".vinyl-rack").boundingBox();
+      const indexBox = await page.locator(".shelf-index").boundingBox();
+      expect(turntableBox).not.toBeNull();
+      expect(nextBox).not.toBeNull();
+      expect(rackBox).not.toBeNull();
+      expect(indexBox).not.toBeNull();
+      samples.push({
+        turntableY: turntableBox!.y,
+        nextY: nextBox!.y,
+        rackY: rackBox!.y,
+        indexH: indexBox!.height,
+      });
+      await page.locator("[data-platter-next]").click();
+    }
+    const span = (vals: number[]) => Math.max(...vals) - Math.min(...vals);
+    expect(span(samples.map((s) => s.turntableY))).toBeLessThanOrEqual(2);
+    expect(span(samples.map((s) => s.nextY))).toBeLessThanOrEqual(2);
+    expect(span(samples.map((s) => s.rackY))).toBeLessThanOrEqual(2);
+    expect(span(samples.map((s) => s.indexH))).toBeLessThanOrEqual(2);
   });
 
   test("2. clicking a shelf record or Open record link opens its project page directly", async ({
@@ -245,10 +276,11 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
     expect(topBox).not.toBeNull();
     expect(trackBox).not.toBeNull();
 
-    // Vinyl disc horizontally centered within .sleeve-stage
+    // Vinyl disc horizontally centered within .sleeve-stage and clearly surrounds the center label
     expect(
       Math.abs(vinylBox!.x + vinylBox!.width / 2 - (stageBox!.x + stageBox!.width / 2))
     ).toBeLessThanOrEqual(3);
+    expect(galletaBox!.width / vinylBox!.width).toBeLessThanOrEqual(0.65);
 
     // Spindle dead-center inside .label-zoom-galleta
     expect(

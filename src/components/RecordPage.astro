@@ -24,6 +24,11 @@ const metrics = getRecordMetrics(project.data.format);
 const statusText = dict.station.statusLabels[project.data.status];
 const discId = `page-disc-${project.slug}`;
 const isSpecial = project.data.edition.type === "special";
+const finish = project.data.edition.type === "special" ? project.data.edition.vinyl : "classic";
+const vinylStyle =
+  project.data.edition.type === "special"
+    ? `--galleta-bg: ${project.data.spine}; --vinyl-c1: ${project.data.edition.colors[0]}; --vinyl-c2: ${project.data.edition.colors[1] ?? project.data.edition.colors[0]}; --vinyl-c3: ${project.data.edition.colors[2] ?? project.data.edition.colors[1] ?? project.data.edition.colors[0]};`
+    : `--galleta-bg: ${project.data.spine};`;
 const hasInnerSleeve =
   Boolean(project.data.demoVideo) || project.data.gallery.length > 0;
 const specialNotes =
@@ -357,8 +362,13 @@ const specialNotes =
       >
         <div
           class="label-zoom-vinyl"
-          style={`--galleta-bg: ${project.data.spine};`}
+          data-edition={project.data.edition.type}
+          data-vinyl-finish={finish}
+          style={vinylStyle}
         >
+          <div class="label-zoom-vinyl__tracks" aria-hidden="true"></div>
+          <div class="label-zoom-vinyl__runout" aria-hidden="true"></div>
+          <div class="label-zoom-vinyl__sheen" aria-hidden="true"></div>
           <div class="label-zoom-galleta">
             <header class="zoom-galleta__top">
               <span class="zoom-galleta__catalog">

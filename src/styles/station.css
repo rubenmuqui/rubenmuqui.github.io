@@ -88,6 +88,17 @@
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: clamp(2.5rem, 4.5vw, 4rem);
     }
+
+    .liner-panel {
+      min-height: 27rem;
+      justify-content: center;
+    }
+  }
+
+  @media (min-width: 880px) and (max-width: 1039px) {
+    .liner-panel {
+      min-height: 29.5rem;
+    }
   }
 
   /* Turntable */
@@ -155,6 +166,7 @@
     width: 78%;
     aspect-ratio: 1;
     flex-shrink: 0;
+    contain: layout style paint;
     padding: 0.42rem;
     border-radius: var(--radius-pill);
     background: repeating-conic-gradient(
@@ -517,10 +529,9 @@
     min-width: 0;
     contain: layout style paint;
     height: calc(var(--shelf-h) + 8px);
-    padding-top: 8px;
+    padding-top: 0;
     display: flex;
     align-items: flex-end;
-    gap: 1px;
     overflow: hidden;
     pointer-events: none;
     z-index: 2;
@@ -538,61 +549,22 @@
     justify-content: center;
   }
 
-  .filler-sleeve {
-    position: relative;
-    flex: 0 0 var(--f-w, 5px);
-    width: var(--f-w, 5px);
-    height: var(--f-h, 100%);
-    background:
-      linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        transparent 38%,
-        rgba(0, 0, 0, 0.48) 100%
-      ),
-      var(--f-bg, var(--surface));
-    border-radius: 1px 1px 0 0;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.48);
-    transform-origin: bottom center;
-    transform: rotate(var(--f-lean, 0deg));
+  .shelf-fill-wall__art {
+    display: block;
+    flex: 0 0 auto;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    user-select: none;
+    pointer-events: none;
   }
 
-  .shelf-cubby--side .filler-sleeve {
+  .shelf-cubby--side .shelf-fill-wall__art {
     opacity: 0.36;
   }
 
-  .shelf-cubby--main .filler-sleeve {
+  .shelf-cubby--main .shelf-fill-wall__art {
     opacity: 0.52;
-  }
-
-  /* Crinkled translucent polyethylene outer-sleeve lip on filler vinyls */
-  .filler-sleeve::before {
-    content: "";
-    position: absolute;
-    top: -5px;
-    left: -0.5px;
-    right: -0.5px;
-    height: 6px;
-    border-top: 1px solid rgba(255, 250, 240, 0.3);
-    border-inline: 1px solid rgba(255, 250, 240, 0.1);
-    background: linear-gradient(
-      125deg,
-      rgba(255, 250, 240, 0.28) 0%,
-      rgba(255, 250, 240, 0.04) 55%,
-      rgba(255, 250, 240, 0.16) 100%
-    );
-    pointer-events: none;
-  }
-
-  .filler-sleeve::after {
-    content: "";
-    position: absolute;
-    top: 14%;
-    left: 1px;
-    right: 1px;
-    height: 7%;
-    background: rgba(251, 247, 238, 0.06);
-    pointer-events: none;
   }
 
   .record-wall__grid {
@@ -679,9 +651,7 @@
     box-shadow:
       inset 0 0 0 1px rgba(0, 0, 0, 0.46),
       0 8px 16px -6px rgba(0, 0, 0, 0.78);
-    transition:
-      transform 300ms var(--ease-mechanical),
-      box-shadow 240ms ease-out;
+    transition: transform 260ms var(--ease-mechanical);
   }
 
   .shelf-spine[data-format="single"] {
@@ -788,6 +758,7 @@
 
   .wall-record:focus-visible .shelf-spine,
   .wall-record[data-synced="true"] .shelf-spine {
+    will-change: transform;
     transform: translateY(-28px);
     animation: shelf-float-2d 2.4s ease-in-out 300ms infinite;
     box-shadow:
@@ -805,6 +776,7 @@
     }
 
     .wall-record:hover .shelf-spine {
+      will-change: transform;
       transform: translateY(-28px);
       animation: shelf-float-2d 2.4s ease-in-out 300ms infinite;
       box-shadow:
@@ -821,9 +793,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .shelf-spine {
-      transition:
-        transform var(--duration-base) ease-out,
-        box-shadow 200ms ease-out;
+      transition: transform var(--duration-base) ease-out;
     }
 
     .wall-record:focus-visible .shelf-spine,
@@ -888,7 +858,7 @@
   }
 
   .shelf-index__platter {
-    display: none;
+    display: inline-flex;
     align-items: center;
     gap: 0.3rem;
     color: var(--accent);
@@ -897,10 +867,13 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.03em;
     white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
   }
 
   .shelf-index__item[data-on-platter="true"] .shelf-index__platter {
-    display: inline-flex;
+    visibility: visible;
+    opacity: 1;
   }
 
   .wall-record__cat {
@@ -1168,7 +1141,7 @@
     .shelf-fill-wall {
       min-width: 1rem;
       height: calc(var(--shelf-h) + 2.35rem);
-      padding-top: 2.35rem;
+      padding-top: calc(2.35rem - 8px);
     }
 
     .record-wall__grid {
