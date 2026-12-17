@@ -36,6 +36,7 @@ const specialNotes =
   project.data.edition.type === "special"
     ? (project.data.edition.pressingNotes ?? [])
     : [];
+const hasSideBNotes = project.sideB.length > 0 || specialNotes.length > 0;
 const deadwaxArcId = `deadwax-arc-${project.slug}`;
 const galletaTopArcId = `galleta-top-arc-${project.slug}`;
 const galletaBotArcId = `galleta-bot-arc-${project.slug}`;
@@ -222,7 +223,13 @@ const recordSizeLabel = project.data.format === "single" ? '10"' : '12"';
                 <h2 class="sleeve-title sleeve-title--b">{project.data.name}</h2>
               </div>
 
-              <div class:list={["sleeve-b-content", isPortraitDemo && "sleeve-b-content--portrait"]}>
+              <div
+                class:list={[
+                  "sleeve-b-content",
+                  isPortraitDemo && hasSideBNotes && "sleeve-b-content--portrait",
+                  isPortraitDemo && !hasSideBNotes && "sleeve-b-content--video-only",
+                ]}
+              >
                 {hasInnerSleeve && (
                   <div class="sleeve-demo-stage">
                     {project.data.demoVideo && (
@@ -311,36 +318,38 @@ const recordSizeLabel = project.data.format === "single" ? '10"' : '12"';
                   </div>
                 )}
 
-                <div class:list={["sleeve-b-notes", !hasInnerSleeve && "sleeve-b-notes--lead"]}>
-                  <h3 class="kicker">{dict.record.demoNotesHeading}</h3>
-                  <div class="sleeve-b-prose">
-                    {project.sideB.map((paragraph) => (
-                      <p class="prose">
-                        {parseInlineCode(paragraph).map((seg) =>
-                          seg.code ? (
-                            <code class="inline-code">{seg.value}</code>
-                          ) : (
-                            seg.value
-                          )
-                        )}
-                      </p>
-                    ))}
-                  </div>
-
-                  {specialNotes.length > 0 && (
-                    <div class="record-gatefold">
-                      <h3 class="kicker">{dict.record.pressingNotesHeading}</h3>
-                      <dl class="spec-list record-gatefold__list">
-                        {specialNotes.map((note) => (
-                          <div class="spec-list__row">
-                            <dt>{note.k[locale]}</dt>
-                            <dd>{note.v}</dd>
-                          </div>
-                        ))}
-                      </dl>
+                {hasSideBNotes && (
+                  <div class:list={["sleeve-b-notes", !hasInnerSleeve && "sleeve-b-notes--lead"]}>
+                    <h3 class="kicker">{dict.record.demoNotesHeading}</h3>
+                    <div class="sleeve-b-prose">
+                      {project.sideB.map((paragraph) => (
+                        <p class="prose">
+                          {parseInlineCode(paragraph).map((seg) =>
+                            seg.code ? (
+                              <code class="inline-code">{seg.value}</code>
+                            ) : (
+                              seg.value
+                            )
+                          )}
+                        </p>
+                      ))}
                     </div>
-                  )}
-                </div>
+
+                    {specialNotes.length > 0 && (
+                      <div class="record-gatefold">
+                        <h3 class="kicker">{dict.record.pressingNotesHeading}</h3>
+                        <dl class="spec-list record-gatefold__list">
+                          {specialNotes.map((note) => (
+                            <div class="spec-list__row">
+                              <dt>{note.k[locale]}</dt>
+                              <dd>{note.v}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div class="sleeve-b-footer">

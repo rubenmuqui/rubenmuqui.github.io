@@ -28,12 +28,8 @@ art: "booost"
 #   accent: "#E29B4B"
 demoVideo:
   src: "/projects/booost/demo.mp4"
-  webm: "/projects/booost/demo.webm"
   poster: "/projects/booost/poster.webp"
   orientation: "portrait"
-  caption:
-    es: "Demo móvil de BOOOST (60s): escaneo de platos por foto con macros al instante, entrenador IA, registro de series, progreso semanal y comunidad."
-    en: "BOOOST mobile demo (60s): meal photo scanning with instant macros, AI coach, live set logging, weekly progress charts, and community feed."
 tags: ["React 19", "TypeScript", "FastAPI", "Supabase", "Docker", "OpenAI API"]
 links:
   repo: "https://github.com/Ballenarcas/12.05-booost"
@@ -54,9 +50,3 @@ status: "en curso"
 Most fitness apps split workout logging from daily nutrition and hand sensitive coaching decisions directly to unguarded LLMs that hallucinate macros or unsafe training jumps.
 
 BOOOST brings everything together in a phone-first web app: custom routines across 1,324 exercises (live sets, weight, RPE, rest timers, and overtraining alerts), multi-ingredient meal tracking backed by Open Food Facts and vision-based photo meal scanning, hydration and body measurements, a social feed, and Android Health Connect sync.
-
-## Side B
-
-The FastAPI backend enforces a strict layered architecture (`api → facades → services → db`) backed by Supabase PostgreSQL with hardened RLS policies, verified by `pytest` and Hypothesis property-based safety tests.
-
-Calorie targets (Mifflin-St Jeor), daily tips, and workout adjustments are computed deterministically by domain rules with hard safety caps (500 kcal/day max deficit, 10% weekly load cap): any OpenAI-compatible provider (Groq, OpenAI, Gemini, or local Ollama) only rewords or chats behind strict output gates (`is_safe_wording` / `is_safe_chat_reply`). CI builds and ships read-only hardened Docker containers behind Nginx to a homelab server.

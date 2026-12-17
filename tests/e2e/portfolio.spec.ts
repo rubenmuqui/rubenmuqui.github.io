@@ -222,17 +222,14 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
     await expect(panel.locator('.view-switcher [data-view-tab="b"]')).toBeFocused();
     await expect(faceA).toHaveAttribute("inert", "");
     await expect(faceB).not.toHaveAttribute("inert", "");
-    await expect(faceB.locator(".sleeve-b-notes")).toBeVisible();
+    await expect(faceB.locator(".sleeve-b-notes")).toHaveCount(0);
+    await expect(faceB.locator(".record-video-caption")).toHaveCount(0);
     await expect(faceB.locator("[data-demo-placeholder]")).toHaveCount(0);
 
-    // BOOOST Side B has portrait 9:16 mobile demo video & poster alongside architecture notes
+    // BOOOST Side B renders ONLY the portrait 9:16 mobile demo video & plays cleanly
     const booostVideo = faceB.locator("video.record-video");
     await expect(booostVideo).toBeVisible();
     await expect(booostVideo).toHaveAttribute("poster", "/projects/booost/poster.webp");
-    await expect(booostVideo.locator('source[type="video/webm"]')).toHaveAttribute(
-      "src",
-      "/projects/booost/demo.webm"
-    );
     await expect(booostVideo.locator('source[type="video/mp4"]')).toHaveAttribute(
       "src",
       "/projects/booost/demo.mp4"
@@ -243,6 +240,24 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
 
     await page.waitForTimeout(700);
     await expect(faceB.locator("[data-video-error]")).toBeHidden();
+    const playback = await booostVideo.evaluate(async (v: HTMLVideoElement) => {
+      await v.play();
+      await new Promise((r) => setTimeout(r, 400));
+      const result = {
+        t: v.currentTime,
+        err: v.error?.message ?? null,
+        w: v.videoWidth,
+        h: v.videoHeight,
+      };
+      v.pause();
+      return result;
+    });
+    expect(playback.err).toBeNull();
+    expect(playback.t).toBeGreaterThan(0);
+    expect(playback.w).toBe(720);
+    expect(playback.h).toBe(1280);
+    await expect(faceB.locator("[data-video-error]")).toBeHidden();
+
     const boxB = await faceB.boundingBox();
     expect(boxB).not.toBeNull();
     expect(Math.abs(boxB!.width - boxA!.width)).toBeLessThanOrEqual(2);

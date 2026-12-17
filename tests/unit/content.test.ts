@@ -138,10 +138,12 @@ describe("Project MDX Content Collections", () => {
         }
       });
 
-      it("contains non-empty Side A and Side B prose sections", () => {
+      it("contains non-empty Side A prose and either Side B prose or a demoVideo", () => {
         for (const item of items) {
+          const data = projectFrontmatterSchema.parse(item.frontmatter);
           expect(item.body).toMatch(/##\s+(?:Cara A|Side A)/i);
-          expect(item.body).toMatch(/##\s+(?:Cara B|Side B)/i);
+          const hasSideB = /##\s+(?:Cara B|Side B)\s*\n+\S/i.test(item.body);
+          expect(hasSideB || Boolean(data.demoVideo)).toBe(true);
         }
       });
     });

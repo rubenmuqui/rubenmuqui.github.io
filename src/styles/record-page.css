@@ -424,6 +424,16 @@
     margin-inline: auto;
   }
 
+  .sleeve-b-content--video-only {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sleeve-b-content--video-only .record-video-frame--portrait {
+    width: min(100%, 19.5rem);
+    margin-inline: auto;
+  }
+
   .record-video {
     display: block;
     width: 100%;

@@ -108,14 +108,17 @@ export function initSleeveViewer(): void {
     const showFallback = () => {
       errorEl.hidden = false;
     };
+    const hideFallback = () => {
+      errorEl.hidden = true;
+    };
 
     video.addEventListener("error", showFallback);
-    video.querySelectorAll("source").forEach((source) => {
-      source.addEventListener("error", showFallback);
-    });
-    video.addEventListener("loadeddata", () => {
-      errorEl.hidden = true;
-    });
+    const sources = Array.from(video.querySelectorAll("source"));
+    const lastSource = sources[sources.length - 1];
+    lastSource?.addEventListener("error", showFallback);
+    for (const evt of ["loadedmetadata", "loadeddata", "canplay", "playing"]) {
+      video.addEventListener(evt, hideFallback);
+    }
   });
 
   const viewFromHash = (hash: string): SleeveView =>

@@ -28,12 +28,8 @@ art: "booost"
 #   accent: "#E29B4B"
 demoVideo:
   src: "/projects/booost/demo.mp4"
-  webm: "/projects/booost/demo.webm"
   poster: "/projects/booost/poster.webp"
   orientation: "portrait"
-  caption:
-    es: "Demo móvil de BOOOST (60s): escaneo de platos por foto con macros al instante, entrenador IA, registro de series, progreso semanal y comunidad."
-    en: "BOOOST mobile demo (60s): meal photo scanning with instant macros, AI coach, live set logging, weekly progress charts, and community feed."
 tags: ["React 19", "TypeScript", "FastAPI", "Supabase", "Docker", "OpenAI API"]
 links:
   repo: "https://github.com/Ballenarcas/12.05-booost"
@@ -54,9 +50,3 @@ status: "en curso"
 La mayoría de apps de fitness separan el registro de entrenamientos de la nutrición diaria y delegan consejos sensibles a modelos de IA sin control, generando números inventados o recomendaciones poco seguras.
 
 BOOOST unifica en una app web pensada para móvil rutinas sobre un catálogo de 1.324 ejercicios (con series, peso, RPE, descanso y alertas de sobreentrenamiento), registro de comidas con Open Food Facts y escaneo de platos por foto, seguimiento de hidratación y medidas, comunidad y sincronización con Android Health Connect.
-
-## Cara B
-
-El backend en FastAPI sigue una arquitectura estricta por capas (`api → facades → services → db`) sobre Supabase PostgreSQL con políticas RLS endurecidas, cubierta por pruebas en `pytest` y tests de propiedades con Hypothesis.
-
-Las metas calóricas (Mifflin-St Jeor), consejos diarios y planes de entrenamiento se deciden mediante reglas deterministas con límites de seguridad estrictos (déficit máximo de 500 kcal/día y progresión máxima del 10 % semanal): cualquier proveedor OpenAI-compatible (Groq, OpenAI, Gemini u Ollama) solo personaliza la redacción bajo filtros de validación. Se despliega automáticamente con contenedores Docker read-only detrás de Nginx en servidor propio.
