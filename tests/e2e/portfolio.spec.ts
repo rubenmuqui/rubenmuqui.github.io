@@ -224,12 +224,33 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
     await expect(faceB).not.toHaveAttribute("inert", "");
     await expect(faceB.locator(".sleeve-b-notes")).toBeVisible();
     await expect(faceB.locator("[data-demo-placeholder]")).toHaveCount(0);
+
+    // BOOOST Side B has portrait 9:16 mobile demo video & poster alongside architecture notes
+    const booostVideo = faceB.locator("video.record-video");
+    await expect(booostVideo).toBeVisible();
+    await expect(booostVideo).toHaveAttribute("poster", "/projects/booost/poster.webp");
+    await expect(booostVideo.locator('source[type="video/webm"]')).toHaveAttribute(
+      "src",
+      "/projects/booost/demo.webm"
+    );
+    await expect(booostVideo.locator('source[type="video/mp4"]')).toHaveAttribute(
+      "src",
+      "/projects/booost/demo.mp4"
+    );
+    const booostVideoBox = await booostVideo.boundingBox();
+    expect(booostVideoBox).not.toBeNull();
+    expect(booostVideoBox!.height).toBeGreaterThan(booostVideoBox!.width);
+
     await page.waitForTimeout(700);
+    await expect(faceB.locator("[data-video-error]")).toBeHidden();
     const boxB = await faceB.boundingBox();
     expect(boxB).not.toBeNull();
     expect(Math.abs(boxB!.width - boxA!.width)).toBeLessThanOrEqual(2);
-    expect(boxB!.height).toBeGreaterThan(200);
-    expect(boxB!.height).toBeLessThanOrEqual(boxA!.height + 2);
+    expect(boxB!.height).toBeGreaterThan(400);
+    expect(boxB!.height).toBeLessThan(920);
+    const extractedDiscBoxB = await panel.locator(".sleeve-extracted-disc").boundingBox();
+    expect(extractedDiscBoxB).not.toBeNull();
+    expect(Math.abs(extractedDiscBoxB!.width - extractedDiscBoxB!.height)).toBeLessThanOrEqual(2);
 
     // Hash persistence survives reload (#side-b stays on Side B)
     await expect(page).toHaveURL(/#side-b$/);
@@ -295,6 +316,8 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
     expect(topBox!.x + topBox!.width).toBeLessThanOrEqual(galletaBox!.x + galletaBox!.width * 0.86);
     expect(trackBox!.y).toBeGreaterThanOrEqual(galletaBox!.y + galletaBox!.height * 0.27);
     expect(trackBox!.y + trackBox!.height).toBeLessThanOrEqual(spindleBox!.y + 2);
+    await expect(labelZoom.locator(".zoom-galleta__stamp")).toHaveCount(2);
+    await expect(labelZoom.locator(".label-zoom-galleta__svg")).toBeVisible();
 
     // Return to Side A via Escape key, then click emerging vinyl disc to zoom back in
     await page.keyboard.press("Escape");

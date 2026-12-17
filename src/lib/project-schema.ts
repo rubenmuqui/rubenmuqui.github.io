@@ -40,6 +40,7 @@ export const demoVideoSchema = z.object({
   src: z.string().min(1),
   webm: z.string().min(1).optional(),
   poster: z.string().min(1).optional(),
+  orientation: z.enum(["landscape", "portrait"]).default("landscape"),
   captions: localizedStringSchema.optional(),
   caption: localizedStringSchema.optional(),
 });

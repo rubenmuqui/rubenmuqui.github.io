@@ -31,10 +31,15 @@ const vinylStyle =
     : `--galleta-bg: ${project.data.spine};`;
 const hasInnerSleeve =
   Boolean(project.data.demoVideo) || project.data.gallery.length > 0;
+const isPortraitDemo = project.data.demoVideo?.orientation === "portrait";
 const specialNotes =
   project.data.edition.type === "special"
     ? (project.data.edition.pressingNotes ?? [])
     : [];
+const deadwaxArcId = `deadwax-arc-${project.slug}`;
+const galletaTopArcId = `galleta-top-arc-${project.slug}`;
+const galletaBotArcId = `galleta-bot-arc-${project.slug}`;
+const recordSizeLabel = project.data.format === "single" ? '10"' : '12"';
 ---
 
 <article
@@ -217,118 +222,125 @@ const specialNotes =
                 <h2 class="sleeve-title sleeve-title--b">{project.data.name}</h2>
               </div>
 
-              {hasInnerSleeve && (
-                <div class="sleeve-demo-stage">
-                  {project.data.demoVideo && (
-                    <figure class="record-video-frame">
-                      <video
-                        class="record-video"
-                        controls
-                        muted
-                        preload="none"
-                        playsinline
-                        width="1280"
-                        height="720"
-                        poster={project.data.demoVideo.poster}
-                        aria-label={`${project.data.name} — ${dict.record.demoVideoLabel}`}
+              <div class:list={["sleeve-b-content", isPortraitDemo && "sleeve-b-content--portrait"]}>
+                {hasInnerSleeve && (
+                  <div class="sleeve-demo-stage">
+                    {project.data.demoVideo && (
+                      <figure
+                        class:list={[
+                          "record-video-frame",
+                          isPortraitDemo && "record-video-frame--portrait",
+                        ]}
                       >
-                        {project.data.demoVideo.webm && (
-                          <source src={project.data.demoVideo.webm} type="video/webm" />
-                        )}
-                        <source src={project.data.demoVideo.src} type="video/mp4" />
-                        {project.data.demoVideo.captions && (
-                          <track
-                            kind="captions"
-                            src={project.data.demoVideo.captions[locale]}
-                            srclang={locale}
-                            label={locale === "en" ? "English" : "Español"}
-                          />
-                        )}
-                      </video>
-                      <p class="record-video-error" data-video-error hidden role="alert">
-                        {dict.record.demoVideoFallback}
-                      </p>
-                      {project.data.demoVideo.caption && (
-                        <figcaption class="record-video-caption">
-                          {project.data.demoVideo.caption[locale]}
-                        </figcaption>
-                      )}
-                    </figure>
-                  )}
-
-                  {project.data.gallery.length > 0 && (
-                    <div class="record-gallery">
-                      {project.data.gallery.map((item) => (
-                        <figure class="record-gallery__item">
-                          <img
-                            src={item.src}
-                            width={item.width}
-                            height={item.height}
-                            alt={item.alt[locale]}
-                            loading="lazy"
-                            fetchpriority="low"
-                            decoding="async"
-                          />
-                          {item.caption ? (
-                            <figcaption class="record-video-caption record-gallery__caption">
-                              <span>{item.caption[locale]}</span>
-                              <a
-                                href={item.src}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="record-gallery__zoom-link"
-                              >
-                                {dict.record.openFullDiagram} ↗
-                              </a>
-                            </figcaption>
-                          ) : (
-                            <figcaption class="record-video-caption record-gallery__caption">
-                              <a
-                                href={item.src}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="record-gallery__zoom-link"
-                              >
-                                {dict.record.openFullDiagram} ↗
-                              </a>
-                            </figcaption>
+                        <video
+                          class:list={["record-video", isPortraitDemo && "record-video--portrait"]}
+                          controls
+                          muted
+                          preload="none"
+                          playsinline
+                          width={isPortraitDemo ? "720" : "1280"}
+                          height={isPortraitDemo ? "1280" : "720"}
+                          poster={project.data.demoVideo.poster}
+                          aria-label={`${project.data.name} — ${dict.record.demoVideoLabel}`}
+                        >
+                          {project.data.demoVideo.webm && (
+                            <source src={project.data.demoVideo.webm} type="video/webm" />
                           )}
-                        </figure>
-                      ))}
+                          <source src={project.data.demoVideo.src} type="video/mp4" />
+                          {project.data.demoVideo.captions && (
+                            <track
+                              kind="captions"
+                              src={project.data.demoVideo.captions[locale]}
+                              srclang={locale}
+                              label={locale === "en" ? "English" : "Español"}
+                            />
+                          )}
+                        </video>
+                        <p class="record-video-error" data-video-error hidden role="alert">
+                          {dict.record.demoVideoFallback}
+                        </p>
+                        {project.data.demoVideo.caption && (
+                          <figcaption class="record-video-caption">
+                            {project.data.demoVideo.caption[locale]}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
+
+                    {project.data.gallery.length > 0 && (
+                      <div class="record-gallery">
+                        {project.data.gallery.map((item) => (
+                          <figure class="record-gallery__item">
+                            <img
+                              src={item.src}
+                              width={item.width}
+                              height={item.height}
+                              alt={item.alt[locale]}
+                              loading="lazy"
+                              fetchpriority="low"
+                              decoding="async"
+                            />
+                            {item.caption ? (
+                              <figcaption class="record-video-caption record-gallery__caption">
+                                <span>{item.caption[locale]}</span>
+                                <a
+                                  href={item.src}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="record-gallery__zoom-link"
+                                >
+                                  {dict.record.openFullDiagram} ↗
+                                </a>
+                              </figcaption>
+                            ) : (
+                              <figcaption class="record-video-caption record-gallery__caption">
+                                <a
+                                  href={item.src}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="record-gallery__zoom-link"
+                                >
+                                  {dict.record.openFullDiagram} ↗
+                                </a>
+                              </figcaption>
+                            )}
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div class:list={["sleeve-b-notes", !hasInnerSleeve && "sleeve-b-notes--lead"]}>
+                  <h3 class="kicker">{dict.record.demoNotesHeading}</h3>
+                  <div class="sleeve-b-prose">
+                    {project.sideB.map((paragraph) => (
+                      <p class="prose">
+                        {parseInlineCode(paragraph).map((seg) =>
+                          seg.code ? (
+                            <code class="inline-code">{seg.value}</code>
+                          ) : (
+                            seg.value
+                          )
+                        )}
+                      </p>
+                    ))}
+                  </div>
+
+                  {specialNotes.length > 0 && (
+                    <div class="record-gatefold">
+                      <h3 class="kicker">{dict.record.pressingNotesHeading}</h3>
+                      <dl class="spec-list record-gatefold__list">
+                        {specialNotes.map((note) => (
+                          <div class="spec-list__row">
+                            <dt>{note.k[locale]}</dt>
+                            <dd>{note.v}</dd>
+                          </div>
+                        ))}
+                      </dl>
                     </div>
                   )}
                 </div>
-              )}
-
-              <div class:list={["sleeve-b-notes", !hasInnerSleeve && "sleeve-b-notes--lead"]}>
-                <h3 class="kicker">{dict.record.demoNotesHeading}</h3>
-                <div class="sleeve-b-prose">
-                  {project.sideB.map((paragraph) => (
-                    <p class="prose">
-                      {parseInlineCode(paragraph).map((seg) =>
-                        seg.code ? (
-                          <code class="inline-code">{seg.value}</code>
-                        ) : (
-                          seg.value
-                        )
-                      )}
-                    </p>
-                  ))}
-                </div>
-
-                {specialNotes.length > 0 && (
-                  <div class="record-gatefold">
-                    <h3 class="kicker">{dict.record.pressingNotesHeading}</h3>
-                    <dl class="spec-list record-gatefold__list">
-                      {specialNotes.map((note) => (
-                        <div class="spec-list__row">
-                          <dt>{note.k[locale]}</dt>
-                          <dd>{note.v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
               </div>
 
               <div class="sleeve-b-footer">
@@ -368,8 +380,101 @@ const specialNotes =
         >
           <div class="label-zoom-vinyl__tracks" aria-hidden="true"></div>
           <div class="label-zoom-vinyl__runout" aria-hidden="true"></div>
+          <svg
+            class="label-zoom-vinyl__etched"
+            viewBox="0 0 600 600"
+            aria-hidden="true"
+          >
+            <defs>
+              <path id={deadwaxArcId} d="M 268 483 A 186 186 0 0 0 480 348" />
+            </defs>
+            <circle
+              cx="300"
+              cy="300"
+              r="181"
+              fill="none"
+              stroke="rgba(255, 242, 224, 0.14)"
+              stroke-width="0.9"
+            />
+            <circle
+              cx="300"
+              cy="300"
+              r="192"
+              fill="none"
+              stroke="rgba(255, 242, 224, 0.1)"
+              stroke-width="0.8"
+            />
+            <text
+              fill="rgba(255, 242, 224, 0.34)"
+              font-family="JetBrains Mono, JetBrains Mono Fallback, monospace"
+              font-size="9.5"
+              letter-spacing="1.8"
+            >
+              <textPath href={`#${deadwaxArcId}`} startOffset="50%" text-anchor="middle">
+                {`${project.data.cat}-A · ${project.data.year} · ${metrics.rpm} RPM`}
+              </textPath>
+            </text>
+          </svg>
           <div class="label-zoom-vinyl__sheen" aria-hidden="true"></div>
           <div class="label-zoom-galleta">
+            <svg
+              class="label-zoom-galleta__svg"
+              viewBox="0 0 400 400"
+              aria-hidden="true"
+            >
+              <defs>
+                <path id={galletaTopArcId} d="M 61 83 A 182 182 0 0 1 339 83" />
+                <path id={galletaBotArcId} d="M 56 321 A 188 188 0 0 0 344 321" />
+              </defs>
+              <circle
+                cx="200"
+                cy="200"
+                r="193"
+                fill="none"
+                stroke="rgba(22, 17, 14, 0.24)"
+                stroke-width="0.8"
+              />
+              {/* Deep-groove stamper pressing ring */}
+              <circle
+                cx="200"
+                cy="200"
+                r="138"
+                fill="none"
+                stroke="rgba(0, 0, 0, 0.24)"
+                stroke-width="1.3"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="139.2"
+                fill="none"
+                stroke="rgba(255, 247, 238, 0.14)"
+                stroke-width="0.9"
+              />
+              <text
+                fill="rgba(22, 17, 14, 0.72)"
+                font-family="JetBrains Mono, JetBrains Mono Fallback, monospace"
+                font-size="8.2"
+                font-weight="600"
+                letter-spacing="2.1"
+              >
+                <textPath href={`#${galletaTopArcId}`} startOffset="50%" text-anchor="middle">
+                  {locale === "en" ? "STEREO · HIGH FIDELITY" : "ESTÉREO · ALTA FIDELIDAD"}
+                </textPath>
+              </text>
+              <text
+                fill="rgba(251, 247, 238, 0.72)"
+                font-family="JetBrains Mono, JetBrains Mono Fallback, monospace"
+                font-size="6.7"
+                letter-spacing="1.35"
+              >
+                <textPath href={`#${galletaBotArcId}`} startOffset="50%" text-anchor="middle">
+                  {locale === "en"
+                    ? "PRESSED IN VALENCIA · LONG PLAYING MICROGROOVE · RMQ RECORDS"
+                    : "PRENSADO EN VALENCIA · MICROSURCO LONG PLAYING · RMQ RECORDS"}
+                </textPath>
+              </text>
+            </svg>
             <header class="zoom-galleta__top">
               <span class="zoom-galleta__catalog">
                 {project.data.cat} · {metrics.rpm} RPM · {project.data.year}
@@ -390,9 +495,19 @@ const specialNotes =
             </ol>
 
             <div class="zoom-galleta__spindle-bar" aria-hidden="true">
-              <span class="zoom-galleta__rule"></span>
+              <span class="zoom-galleta__spindle-side zoom-galleta__spindle-side--left">
+                <span class="zoom-galleta__stamp">
+                  {locale === "en" ? "SIDE A · STEREO" : "CARA A · ESTÉREO"}
+                </span>
+                <span class="zoom-galleta__rule"></span>
+              </span>
               <span class="zoom-galleta__spindle"></span>
-              <span class="zoom-galleta__rule"></span>
+              <span class="zoom-galleta__spindle-side zoom-galleta__spindle-side--right">
+                <span class="zoom-galleta__rule"></span>
+                <span class="zoom-galleta__stamp">
+                  {metrics.rpm} RPM · {recordSizeLabel}
+                </span>
+              </span>
             </div>
 
             <div class="zoom-galleta__lower">

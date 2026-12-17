@@ -38,8 +38,34 @@ const server = createServer((req, res) => {
     return;
   }
   const ext = extname(filePath);
-  res.writeHead(200, { "Content-Type": MIME[ext] ?? "application/octet-stream" });
-  res.end(readFileSync(filePath));
+  const contentType = MIME[ext] ?? "application/octet-stream";
+  const body = readFileSync(filePath);
+  const rangeMatch = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
+  if (rangeMatch) {
+    const start = Number(rangeMatch[1]);
+    const end = rangeMatch[2]
+      ? Math.min(Number(rangeMatch[2]), body.length - 1)
+      : body.length - 1;
+    if (start >= body.length || start > end) {
+      res.writeHead(416, { "Content-Range": `bytes */${body.length}` });
+      res.end();
+      return;
+    }
+    res.writeHead(206, {
+      "Content-Range": `bytes ${start}-${end}/${body.length}`,
+      "Accept-Ranges": "bytes",
+      "Content-Length": end - start + 1,
+      "Content-Type": contentType,
+    });
+    res.end(body.subarray(start, end + 1));
+    return;
+  }
+  res.writeHead(200, {
+    "Content-Type": contentType,
+    "Content-Length": body.length,
+    "Accept-Ranges": "bytes",
+  });
+  res.end(body);
 });
 
 await new Promise((r) => server.listen(4329, "127.0.0.1", r));
@@ -146,6 +172,7 @@ try {
   await page.screenshot({ path: resolve(outDir, "08-mobile-rack.png") });
 } finally {
   await browser.close();
+  server.closeAllConnections?.();
   server.close();
 }
 console.log("Captured 8 visual audit screenshots to", outDir);

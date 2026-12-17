@@ -479,7 +479,9 @@
   .vinyl-disc::after,
   .label-zoom-vinyl__tracks,
   .label-zoom-vinyl__runout,
+  .label-zoom-vinyl__etched,
   .label-zoom-vinyl__sheen,
+  .label-zoom-galleta__svg,
   .record-gallery__zoom-link,
   .site-footer a {
     display: none !important;
@@ -593,6 +595,10 @@
   .sleeve-face--b {
     transform: none !important;
     backface-visibility: visible !important;
+  }
+
+  .record-video-frame--portrait {
+    max-width: 14rem;
   }
 
   .label-zoom-stage {
