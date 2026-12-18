@@ -123,8 +123,11 @@
   }
 
   .turntable-deck {
+    --assembly-w: clamp(13rem, 72vw, 20rem);
+    --platter-d: calc(var(--assembly-w) * 0.78);
+    --platter-rim: clamp(4px, calc(var(--assembly-w) * 0.022), 7px);
     position: relative;
-    contain: layout style;
+    container-type: inline-size;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -138,12 +141,17 @@
     );
   }
 
+  @supports (width: 1cqi) {
+    .turntable-deck {
+      --assembly-w: min(96cqi, 20rem);
+    }
+  }
+
   .turntable-assembly {
     position: relative;
-    width: min(100%, 20rem);
-    aspect-ratio: 1.18 / 1;
-    display: flex;
-    align-items: center;
+    width: var(--assembly-w);
+    height: calc(var(--assembly-w) / 1.18);
+    flex-shrink: 0;
   }
 
   .turntable-led {
@@ -163,12 +171,13 @@
   }
 
   .turntable-platter {
-    width: 78%;
-    aspect-ratio: 1;
-    flex-shrink: 0;
-    contain: layout style paint;
-    padding: 0.42rem;
-    border-radius: var(--radius-pill);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--platter-d);
+    height: var(--platter-d);
+    border-radius: 50%;
     background: repeating-conic-gradient(
       from 0deg,
       rgba(235, 227, 214, 0.42) 0deg 1.8deg,
@@ -180,19 +189,24 @@
   }
 
   .turntable-disc-wrap {
-    width: 100%;
-    height: 100%;
-    position: relative;
+    position: absolute;
+    inset: var(--platter-rim);
+    border-radius: 50%;
   }
 
   .turntable-disc-link {
     position: absolute;
     inset: 0;
-    z-index: 2;
-    border-radius: var(--radius-pill);
+    z-index: 4;
+    border-radius: 50%;
   }
 
   .turntable-disc-wrap .vinyl-disc {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
     transition: transform var(--duration-fast) ease-out;
   }
 
@@ -209,7 +223,7 @@
     left: 50%;
     bottom: 0.5rem;
     transform: translateX(-50%) translateY(4px);
-    z-index: 3;
+    z-index: 5;
     pointer-events: none;
     padding: 0.22rem 0.55rem;
     border-radius: var(--radius-xs);
@@ -1072,11 +1086,21 @@
     }
 
     .turntable-deck {
-      padding: 0.2rem 0.25rem;
+      --assembly-w: clamp(10.5rem, 56vw, 12.5rem);
+      padding: 0.35rem 0.25rem;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(
+        circle at 46% 50%,
+        color-mix(in oklab, var(--accent) 12%, transparent) 0%,
+        rgba(20, 17, 15, 0.75) 55%,
+        transparent 74%
+      );
     }
 
-    .turntable-assembly {
-      width: min(48%, 10.5rem);
+    @supports (width: 1cqi) {
+      .turntable-deck {
+        --assembly-w: min(62cqi, 12.5rem);
+      }
     }
 
     .turntable-deck .vinyl-galleta__side,

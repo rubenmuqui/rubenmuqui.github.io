@@ -16,11 +16,9 @@
     width: 100%;
     height: 100%;
     aspect-ratio: 1;
-    contain: layout style paint;
-    border-radius: var(--radius-pill);
+    border-radius: 50%;
     clip-path: circle(50% at 50% 50%);
-    display: grid;
-    place-items: center;
+    display: block;
     background:
       radial-gradient(
         circle at center,
@@ -180,13 +178,14 @@
 
   /* Center paper galleta — spins ONLY under prefers-reduced-motion: no-preference */
   .vinyl-galleta {
-    position: relative;
+    position: absolute;
+    top: 32.5%;
+    left: 32.5%;
     z-index: 2;
     width: 35%;
     height: 35%;
     min-width: 0;
     min-height: 0;
-    aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
     display: flex;
@@ -268,8 +267,8 @@
     transform: translate(-50%, -50%);
     z-index: 2;
     width: 11%;
-    aspect-ratio: 1;
-    border-radius: var(--radius-pill);
+    height: 11%;
+    border-radius: 50%;
     background: var(--spindle-metal);
     border: 1px solid rgba(0, 0, 0, 0.8);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);

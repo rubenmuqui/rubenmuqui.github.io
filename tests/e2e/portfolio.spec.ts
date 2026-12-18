@@ -425,21 +425,35 @@ test.describe("Listening Station Rack & 3-View Sleeve — E2E & Accessibility", 
     expect(platterBox).not.toBeNull();
     expect(platterBox!.x).toBeGreaterThanOrEqual(0);
     expect(platterBox!.x + platterBox!.width).toBeLessThanOrEqual(375);
+    expect(Math.abs(platterBox!.width - platterBox!.height)).toBeLessThanOrEqual(1);
 
-    const discGeo = await page.locator("#station-turntable-disc").evaluate((el) => ({
-      w: el.getBoundingClientRect().width,
-      h: el.getBoundingClientRect().height,
-    }));
-    expect(Math.abs(discGeo.w - discGeo.h)).toBeLessThanOrEqual(1);
+    const discBox = await page.locator("#station-turntable-disc").boundingBox();
+    expect(discBox).not.toBeNull();
+    expect(Math.abs(discBox!.width - discBox!.height)).toBeLessThanOrEqual(1);
+    expect(discBox!.x).toBeGreaterThanOrEqual(platterBox!.x);
+    expect(discBox!.y).toBeGreaterThanOrEqual(platterBox!.y);
+    expect(discBox!.x + discBox!.width).toBeLessThanOrEqual(
+      platterBox!.x + platterBox!.width
+    );
+    expect(discBox!.y + discBox!.height).toBeLessThanOrEqual(
+      platterBox!.y + platterBox!.height
+    );
+    const platterCx = platterBox!.x + platterBox!.width / 2;
+    const platterCy = platterBox!.y + platterBox!.height / 2;
+    const discCx = discBox!.x + discBox!.width / 2;
+    const discCy = discBox!.y + discBox!.height / 2;
+    expect(Math.abs(discCx - platterCx)).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(discCy - platterCy)).toBeLessThanOrEqual(1.5);
 
-    const galletaGeo = await page
+    await page.locator('[data-spin-toggle="station-turntable-disc"]').click();
+    const galletaBox = await page
       .locator("#station-turntable-disc .vinyl-galleta")
-      .evaluate((el) => ({
-        w: (el as HTMLElement).offsetWidth,
-        h: (el as HTMLElement).offsetHeight,
-      }));
-    expect(galletaGeo.w).toBeGreaterThan(20);
-    expect(Math.abs(galletaGeo.w - galletaGeo.h)).toBeLessThanOrEqual(1);
+      .boundingBox();
+    expect(galletaBox).not.toBeNull();
+    expect(galletaBox!.width).toBeGreaterThan(20);
+    expect(Math.abs(galletaBox!.width - galletaBox!.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(galletaBox!.x + galletaBox!.width / 2 - discCx)).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(galletaBox!.y + galletaBox!.height / 2 - discCy)).toBeLessThanOrEqual(1.5);
 
     const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(docWidth).toBeLessThanOrEqual(375);
